@@ -28,10 +28,39 @@
       setTimeout(function () {
         if (!d.classList.contains('anim-ready')) d.classList.remove('js-anim');
       }, 3000);
+      // Intro com a logo: uma vez por sessão (só CSS, ≤ 1s; a foto do hero já carrega por trás)
+      try {
+        if (!sessionStorage.getItem('intro')) {
+          d.classList.add('intro');
+          sessionStorage.setItem('intro', '1');
+        }
+      } catch (e) {}
     })();
   </script>
+  <style>
+    #intro { display: none; }
+    .intro #intro {
+      position: fixed; inset: 0; z-index: 300; display: grid; place-items: center;
+      background: #3E0B26; pointer-events: none;
+      animation: intro-curtain .55s cubic-bezier(.76,0,.24,1) .45s forwards;
+    }
+    .intro #intro svg { width: 88px; height: 88px; overflow: visible; animation: intro-out .3s ease .42s forwards; }
+    .intro #intro path { transform-box: fill-box; transform-origin: 50% 50%; animation: intro-layer .5s cubic-bezier(.16,1,.3,1) both; }
+    .intro #intro path:nth-child(1) { animation-delay: .16s; }
+    .intro #intro path:nth-child(2) { animation-delay: .08s; }
+    @keyframes intro-layer { from { opacity: 0; transform: translateY(-60%) scale(1.08); } }
+    @keyframes intro-out { to { opacity: 0; transform: translateY(-24px); } }
+    @keyframes intro-curtain { to { transform: translateY(-100%); visibility: hidden; } }
+  </style>
 </head>
 <body>
+  <div id="intro" aria-hidden="true">
+    <svg viewBox="0 0 100 100" focusable="false">
+      <path d="M8 24C24.8 54 75.2 54 92 24C75.2 46 24.8 46 8 24Z" fill="#D9577E"/>
+      <path d="M14 40C28.4 72 71.6 72 86 40C71.6 58 28.4 58 14 40Z" fill="#F5D9DF"/>
+      <path d="M20 56C32 90 68 90 80 56C68 68 32 68 20 56Z" fill="#FBF8F6"/>
+    </svg>
+  </div>
   <app-root></app-root>
 </body>
 </html>

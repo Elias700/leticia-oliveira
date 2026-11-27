@@ -1,4 +1,9 @@
+import { NgOptimizedImage } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import { HorizontalScrollDirective } from '../../core/animations/horizontal-scroll.directive';
+import { ImageMaskDirective } from '../../core/animations/image-mask.directive';
+import { MagneticDirective } from '../../core/animations/magnetic.directive';
+import { ParallaxDirective } from '../../core/animations/parallax.directive';
 import { RevealDirective } from '../../core/animations/reveal.directive';
 import { SplitTextDirective } from '../../core/animations/split-text.directive';
 import { TreatmentCase, visibleCases } from '../../core/data/cases';
@@ -9,15 +14,25 @@ import { WhatsappButtonComponent } from '../../shared/whatsapp-button/whatsapp-b
 type Filter = 'todos' | TreatmentId;
 
 /**
- * Resultados (portfólio de antes e depois) — a estrela do site.
- * Só exibe casos com consentConfirmed: true e enabled: true (Res. CFO-196/2019).
- * Sem casos confirmados, mostra um bloco editorial sem imagens de pacientes.
- * Desktop: grid editorial assimétrico. Celular: carrossel com swipe (scroll-snap).
- * Filtros só aparecem com casos suficientes (≥ 4 e mais de um tratamento).
+ * Resultados — a estrela do site (seção escura).
+ * - Com casos autorizados (consentConfirmed + enabled): galeria horizontal em pin no desktop
+ *   (cards com leve inclinação e o central maior, cursor "Veja"), carrossel com swipe no celular.
+ * - Sem casos autorizados: composição editorial (título gigante, retrato da Drª., frase grande,
+ *   o que a avaliação considera e CTA) — sem fotos de pacientes.
  */
 @Component({
   selector: 'app-results',
-  imports: [BeforeAfterRevealComponent, WhatsappButtonComponent, RevealDirective, SplitTextDirective],
+  imports: [
+    NgOptimizedImage,
+    BeforeAfterRevealComponent,
+    WhatsappButtonComponent,
+    HorizontalScrollDirective,
+    ImageMaskDirective,
+    MagneticDirective,
+    ParallaxDirective,
+    RevealDirective,
+    SplitTextDirective,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './results.component.html',
   styleUrl: './results.component.scss',
@@ -25,6 +40,13 @@ type Filter = 'todos' | TreatmentId;
 export class ResultsComponent {
   protected readonly cases = visibleCases();
   protected readonly filter = signal<Filter>('todos');
+
+  /** TODO: revisão da Drª. */
+  protected readonly considers = [
+    { title: 'O seu rosto', text: 'Formato, proporções e a linha dos lábios orientam o desenho de cada dente.' },
+    { title: 'A cor natural', text: 'O tom é escolhido para combinar com a sua pele e com os outros dentes.' },
+    { title: 'O seu jeito de sorrir', text: 'O resultado precisa combinar com a sua personalidade e a sua idade.' },
+  ];
 
   protected readonly filters = computed(() => {
     const ids = new Set(this.cases.map((c) => c.treatment));

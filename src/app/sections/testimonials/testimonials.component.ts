@@ -11,7 +11,6 @@ import { TESTIMONIALS } from '../../core/data/testimonials';
     @if (data.enabled && data.items.length) {
       <section class="testimonials section" aria-labelledby="testimonials-title">
         <div class="container">
-          <p class="eyebrow" appReveal>Depoimentos</p>
           <h2 id="testimonials-title" class="h2" appReveal>Quem já <em>sorriu</em> com a Drª.</h2>
           <ul class="testimonials__list" role="list" appReveal revealItems>
             @for (t of data.items; track $index) {

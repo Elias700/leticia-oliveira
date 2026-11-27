@@ -1,46 +1,51 @@
-<section id="inicio" class="hero" aria-labelledby="hero-title" tabindex="-1">
-  <div class="hero__media">
-    <div class="hero__frame" appImageZoom="1.06">
+<section
+  id="inicio"
+  class="hero theme-dark grain"
+  data-bg="dark"
+  data-header-theme="dark"
+  aria-labelledby="hero-title"
+  tabindex="-1"
+>
+  <div class="hero__glow" aria-hidden="true"></div>
+
+  <div class="hero__media" appParallax="12" parallaxMode="exit">
+    <div class="hero__frame">
       <img
         class="hero__img"
-        ngSrc="/img/dra-leticia-consultorio.webp"
+        ngSrc="/img/dra-leticia-sorriso.webp"
         fill
         priority
-        sizes="(min-width: 992px) 42vw, 100vw"
-        alt="Drª. Letícia Oliveira sorrindo, sentada em uma poltrona no consultório, com luz natural."
+        sizes="(min-width: 992px) 56vw, 100vw"
+        alt="Drª. Letícia Oliveira sorrindo, de blazer xadrez, em retrato com fundo bordô."
       />
-      <span class="hero__layer" style="--i: 0" aria-hidden="true"></span>
-      <span class="hero__layer" style="--i: 1" aria-hidden="true"></span>
-      <span class="hero__layer hero__layer--desk" style="--i: 2" aria-hidden="true"></span>
     </div>
   </div>
 
   <div class="hero__content">
-    <p class="hero__eyebrow eyebrow">Drª. Letícia Oliveira · Cirurgiã-Dentista</p>
-
-    <p class="hero__slogan display">
-      @for (w of words; track w.text) {
-        <span class="hero__word" [style.--o]="w.order">
-          @if (w.em) {
-            <em>{{ w.text }}</em>
-          } @else {
-            {{ w.text }}
-          }
-        </span>&ngsp;
-      }
+    <p class="hero__slogan">
+      <span class="hero__line" style="--i: 0" appParallax="-30" parallaxMode="exit">
+        <span class="hero__mask"><span class="hero__in">Excelência e</span></span>
+      </span>
+      <span class="hero__line" style="--i: 1" appParallax="-70" parallaxMode="exit">
+        <span class="hero__mask"><span class="hero__in"><em>naturalidade</em></span></span>
+      </span>
+      <span class="hero__line" style="--i: 2" appParallax="-115" parallaxMode="exit">
+        <span class="hero__mask"><span class="hero__in">em lentes de resina.</span></span>
+      </span>
     </p>
 
-    <h1 id="hero-title" class="hero__title">Lentes em resina na Barra da Tijuca e em Nova Iguaçu</h1>
+    <div class="hero__bottom">
+      <h1 id="hero-title" class="hero__h1">Lentes em resina na Barra da Tijuca e em Nova Iguaçu</h1>
+      <p class="hero__support">Lentes esculpidas à mão, camada por camada, respeitando o seu sorriso.</p>
 
-    <p class="hero__support">Lentes esculpidas à mão, camada por camada, respeitando o seu sorriso.</p>
+      <div class="hero__actions">
+        <app-whatsapp-button appMagnetic label="Agendar avaliação" message="veneers" cta="hero" size="large" />
+        <a class="link-arrow hero__more" href="#resultados" (click)="goTo($event, 'resultados')">
+          Ver resultados <app-icon-arrow [size]="18" />
+        </a>
+      </div>
 
-    <div class="hero__actions">
-      <app-whatsapp-button appMagnetic label="Agendar avaliação" message="veneers" cta="hero" size="large" />
-      <a class="hero__more" href="#lentes" (click)="goTo($event, 'lentes')">
-        Conheça as lentes <app-icon-arrow [size]="18" />
-      </a>
+      <p class="hero__meta">{{ p.name }} · {{ p.title }} · {{ p.cro }}</p>
     </div>
-
-    <p class="hero__cro">{{ cro }}</p>
   </div>
 </section>

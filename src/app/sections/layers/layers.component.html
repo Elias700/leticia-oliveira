@@ -1,19 +1,27 @@
-<section #section class="layers theme-dark" data-header-theme="dark" aria-labelledby="layers-title">
+<section #section class="layers theme-blush" data-bg="blush" data-seam="light" aria-labelledby="layers-title">
   <div class="layers__inner container">
     <div class="layers__intro">
-      <p class="eyebrow" appReveal>A técnica</p>
-      <h2 id="layers-title" class="h2" appSplitText>Camada por <em>camada</em></h2>
+      <h2 id="layers-title" class="display layers__title" appSplitText>Camada por <em>camada</em></h2>
       <p class="lead" appReveal>
         A lente em resina estratificada é construída aos poucos, como um dente natural: cada camada tem uma função até o
         resultado parecer seu.
       </p>
     </div>
 
-    <div class="layers__art" appLayerReveal="scrub" [layerTrigger]="section">
-      <svg viewBox="0 0 400 400" aria-hidden="true" focusable="false">
+    <div class="layers__art" appLayerReveal="scrub" [layerTrigger]="section" [layerPinLength]="100" aria-hidden="true">
+      <svg viewBox="0 0 400 400" focusable="false">
+        <defs>
+          <radialGradient id="layers-glow" cx="50%" cy="45%" r="50%">
+            <stop offset="0" stop-color="#fbf8f6" stop-opacity=".9" />
+            <stop offset=".6" stop-color="#fbf8f6" stop-opacity=".15" />
+            <stop offset="1" stop-color="#fbf8f6" stop-opacity="0" />
+          </radialGradient>
+        </defs>
+        <circle cx="200" cy="200" r="196" fill="url(#layers-glow)" />
         <circle class="layers__ring" cx="200" cy="200" r="196" />
+        <circle class="layers__ring layers__ring--inner" cx="200" cy="200" r="150" />
         @for (s of strata; track $index) {
-          <path data-layer [attr.d]="s.d" [attr.fill]="s.color" />
+          <path data-layer [attr.d]="s.d" [attr.fill]="s.fill" />
         }
       </svg>
     </div>
@@ -22,8 +30,10 @@
       @for (step of steps; track step.title; let i = $index) {
         <li class="layers__step" data-layer-label>
           <span class="layers__num" aria-hidden="true">0{{ i + 1 }}</span>
-          <h3 class="layers__step-title">{{ step.title }}</h3>
-          <p>{{ step.text }}</p>
+          <div>
+            <h3 class="layers__step-title">{{ step.title }}</h3>
+            <p>{{ step.text }}</p>
+          </div>
         </li>
       }
     </ol>

@@ -1,7 +1,10 @@
+import { NgOptimizedImage } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
-import { LayerRevealDirective } from '../../core/animations/layer-reveal.directive';
+import { ImageMaskDirective } from '../../core/animations/image-mask.directive';
+import { MagneticDirective } from '../../core/animations/magnetic.directive';
+import { ParallaxDirective } from '../../core/animations/parallax.directive';
 import { RevealDirective } from '../../core/animations/reveal.directive';
 import { ContactService } from '../../core/contact/contact.service';
 import { WhatsappService } from '../../core/contact/whatsapp.service';
@@ -9,20 +12,23 @@ import { LocationId } from '../../core/data/locations';
 import { SITE, TREATMENTS } from '../../core/data/site-content';
 import { InstagramIconComponent, WhatsappIconComponent } from '../../shared/icons/icons';
 import { LocationSelectorComponent } from '../../shared/location-selector/location-selector.component';
-import { LOGO_SYMBOL } from '../../shared/logo/logo-paths';
 import { WhatsappButtonComponent } from '../../shared/whatsapp-button/whatsapp-button.component';
 
 /**
- * Contato / CTA final: o símbolo da marca se assenta em camadas (appLayerReveal), botão grande
- * de WhatsApp (com seletor de unidade se houver números diferentes), unidades, Instagram e
- * formulário curto opcional (LGPD: sem fotos, sem histórico clínico, com consentimento).
+ * Contato / CTA final (seção escura de impacto): a foto recortada da Drª. com "Seu sorriso" em
+ * tipografia gigante passando atrás dela (deriva horizontal com o scroll), a frase grande e o botão
+ * grande na frente. Abaixo: unidades, Instagram e formulário curto opcional (LGPD: sem fotos,
+ * sem histórico clínico, com consentimento).
  */
 @Component({
   selector: 'app-contact',
   imports: [
     ReactiveFormsModule,
     RouterLink,
-    LayerRevealDirective,
+    NgOptimizedImage,
+    ImageMaskDirective,
+    MagneticDirective,
+    ParallaxDirective,
     RevealDirective,
     WhatsappButtonComponent,
     WhatsappIconComponent,
@@ -38,7 +44,6 @@ export class ContactComponent {
   private readonly whatsapp = inject(WhatsappService);
   private readonly fb = inject(NonNullableFormBuilder);
 
-  protected readonly symbol = LOGO_SYMBOL;
   protected readonly site = SITE;
   protected readonly locations = this.whatsapp.locations;
   protected readonly treatments = TREATMENTS;

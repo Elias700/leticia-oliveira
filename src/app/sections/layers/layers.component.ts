@@ -5,7 +5,7 @@ import { SplitTextDirective } from '../../core/animations/split-text.directive';
 
 interface Stratum {
   d: string;
-  color: string;
+  fill: string;
 }
 
 const crescent = (x0: number, x1: number, y: number, outer: number, inner: number): string => {
@@ -16,10 +16,11 @@ const crescent = (x0: number, x1: number, y: number, outer: number, inner: numbe
 };
 
 /**
- * Seção-assinatura "Camada por camada".
- * Desktop: a seção fica fixa (pin) e o scroll assenta as camadas da "lente" (mesmo desenho da
- * logo, em 4 estratos) com um rótulo por camada. Celular: mesma ideia em sequência, sem pin.
- * Inspirado no pin com máscara do clone (arch-scroll-area), sem a forma do original.
+ * "Camada por camada" — seção-assinatura.
+ * Conteúdo sempre visível no HTML (arte + 3 etapas). Desktop: pin curto (≤ 150% da tela); as
+ * camadas da arte se assentam com o scroll (appLayerReveal scrub) e cada etapa ganha destaque.
+ * Celular: sem pin, arte e etapas em sequência.
+ * TODO: trocar a arte pelo close do sorriso em camadas quando houver foto autorizada.
  */
 @Component({
   selector: 'app-layers',
@@ -31,17 +32,19 @@ const crescent = (x0: number, x1: number, y: number, outer: number, inner: numbe
 export class LayersComponent {
   /** Da base (primeira a se assentar) ao brilho (última). */
   protected readonly strata: Stratum[] = [
-    { d: crescent(84, 316, 236, 136, 44), color: 'var(--c-nude)' },
-    { d: crescent(64, 336, 184, 130, 64), color: 'var(--c-rose-claro)' },
-    { d: crescent(44, 356, 132, 124, 80), color: 'var(--c-ouro-claro)' },
-    { d: crescent(24, 376, 80, 116, 92), color: 'var(--c-perola)' },
+    { d: crescent(84, 316, 236, 136, 44), fill: 'var(--c-berry)' },
+    { d: crescent(64, 336, 184, 130, 64), fill: '#9e2f5e' },
+    { d: crescent(44, 356, 132, 124, 80), fill: 'var(--c-rosa)' },
+    { d: crescent(24, 376, 80, 116, 92), fill: 'var(--c-perola)' },
   ];
 
   /** TODO: termos para aprovação da Drª. (AGENTS §4 — rótulos só com termos aprovados). */
   protected readonly steps = [
     { title: 'Forma', text: 'A primeira camada define o contorno e a proporção de cada dente.' },
-    { title: 'Cor', text: 'Tons diferentes reproduzem a cor natural, que muda da base à ponta do dente.' },
-    { title: 'Translucidez', text: 'Nas bordas, uma resina mais translúcida imita a luz do esmalte.' },
+    {
+      title: 'Cor e translucidez',
+      text: 'Tons diferentes reproduzem a cor natural; nas bordas, uma resina mais translúcida imita a luz do esmalte.',
+    },
     { title: 'Textura e brilho', text: 'O acabamento e o polimento devolvem a textura e o brilho naturais.' },
   ];
 }

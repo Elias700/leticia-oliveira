@@ -10,6 +10,7 @@ import { JourneyComponent } from '../../sections/journey/journey.component';
 import { LayersComponent } from '../../sections/layers/layers.component';
 import { LocationsComponent } from '../../sections/locations/locations.component';
 import { ManifestoComponent } from '../../sections/manifesto/manifesto.component';
+import { MarqueeComponent } from '../../sections/marquee/marquee.component';
 import { ResinVeneersComponent } from '../../sections/resin-veneers/resin-veneers.component';
 import { ResultsComponent } from '../../sections/results/results.component';
 import { TestimonialsComponent } from '../../sections/testimonials/testimonials.component';
@@ -28,6 +29,7 @@ import { TreatmentsComponent } from '../../sections/treatments/treatments.compon
     ResinVeneersComponent,
     LayersComponent,
     ResultsComponent,
+    MarqueeComponent,
     TreatmentsComponent,
     DoctorComponent,
     JourneyComponent,
@@ -49,6 +51,7 @@ import { TreatmentsComponent } from '../../sections/treatments/treatments.compon
     }
     @defer (hydrate on idle) {
       <app-results />
+      <app-marquee />
       <app-treatments />
       <app-doctor />
       <app-journey />

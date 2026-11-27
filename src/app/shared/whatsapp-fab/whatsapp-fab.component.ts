@@ -67,12 +67,12 @@ import { LocationSelectorComponent } from '../location-selector/location-selecto
       padding: 0;
       border: 0;
       border-radius: 50%;
-      background: var(--c-cacau);
-      color: var(--c-perola);
+      background: var(--c-rosa);
+      color: var(--c-ink);
       text-decoration: none;
       /* anel claro de 2px: visível também sobre as seções escuras (cacau) */
       box-shadow:
-        0 0 0 2px rgb(250 248 245 / 70%),
+        0 0 0 2px rgb(251 248 246 / 70%),
         var(--shadow-sharp);
       transition:
         transform var(--dur-s) var(--ease-out),
@@ -84,7 +84,7 @@ import { LocationSelectorComponent } from '../location-selector/location-selecto
       top: 50%;
       padding: 8px 14px;
       border-radius: var(--radius-pill);
-      background: var(--c-cacau);
+      background: var(--c-berry);
       color: var(--c-perola);
       font-size: 0.875rem;
       font-weight: 500;
@@ -111,7 +111,7 @@ import { LocationSelectorComponent } from '../location-selector/location-selecto
       :host ::ng-deep .fab__btn:hover {
         transform: translateY(-2px);
         box-shadow:
-          0 0 0 2px rgb(250 248 245 / 70%),
+          0 0 0 2px rgb(251 248 246 / 70%),
           var(--shadow-lift);
       }
       :host ::ng-deep .fab__btn:hover .fab__label,

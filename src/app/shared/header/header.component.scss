@@ -9,21 +9,21 @@
   inset: 0 0 auto;
   z-index: 40;
   height: var(--header-h);
-  color: var(--c-cacau);
+  color: var(--c-berry);
   transition:
     transform var(--dur-m) var(--ease-out),
     background-color var(--dur-s) var(--ease-out),
     color var(--dur-s) var(--ease-out),
     border-color var(--dur-s) var(--ease-out);
   border-bottom: 1px solid transparent;
-  background: rgb(250 248 245 / 96%);
+  background: rgb(251 248 246 / 96%);
 
   @include up(lg) {
     background: transparent;
   }
 
   &.is-scrolled {
-    background: rgb(250 248 245 / 96%);
+    background: rgb(251 248 246 / 96%);
     border-bottom-color: var(--line);
   }
 
@@ -31,10 +31,16 @@
     transform: translateY(-100%);
   }
 
+  // sobre seções escuras: transparente no topo do hero, bordô translúcido ao rolar
   &.is-dark {
     color: var(--c-perola);
-    background: rgb(58 36 35 / 96%);
-    border-bottom-color: rgb(250 248 245 / 12%);
+    background: transparent;
+    border-bottom-color: transparent;
+  }
+
+  &.is-dark.is-scrolled {
+    background: rgb(62 11 38 / 94%);
+    border-bottom-color: rgb(251 248 246 / 12%);
   }
 
   &.is-menu-open {
@@ -274,8 +280,9 @@
 }
 
 .menu__unit-label {
-  @include eyebrow;
-  color: var(--c-ouro-texto);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--c-rosa-profundo);
 }
 
 .menu__unit-name {
@@ -286,5 +293,5 @@
 
 .menu__cro {
   font-size: var(--fs-small);
-  color: var(--c-taupe);
+  color: var(--c-muted-light);
 }

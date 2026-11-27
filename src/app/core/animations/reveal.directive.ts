@@ -12,7 +12,7 @@ import { useAnimation } from './use-animation';
 })
 export class RevealDirective {
   readonly revealDelay = input(0, { transform: numberAttribute });
-  readonly revealY = input(24, { transform: numberAttribute });
+  readonly revealY = input(32, { transform: numberAttribute });
   readonly revealItems = input(false, { transform: booleanAttribute });
 
   constructor() {
@@ -25,8 +25,8 @@ export class RevealDirective {
         {
           opacity: 1,
           y: 0,
-          duration: 0.6,
-          ease: 'out',
+          duration: 0.8,
+          ease: 'expo.out',
           stagger: 0.07,
           delay: this.revealDelay(),
           clearProps: 'transform',

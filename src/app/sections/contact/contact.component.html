@@ -1,47 +1,63 @@
-<section id="contato" class="contact theme-dark" data-header-theme="dark" data-hide-fab aria-labelledby="contact-title" tabindex="-1">
-  <div class="container contact__grid">
-    <div class="contact__cta">
-      <div class="contact__symbol" appLayerReveal aria-hidden="true">
-        <svg [attr.viewBox]="symbol.vb" focusable="false">
-          <path data-layer class="contact__l3" [attr.d]="symbol.paths[2]" />
-          <path data-layer class="contact__l2" [attr.d]="symbol.paths[1]" />
-          <path data-layer class="contact__l1" [attr.d]="symbol.paths[0]" />
-        </svg>
-      </div>
+<section
+  id="contato"
+  class="contact theme-dark grain"
+  data-seam="light"
+  data-bg="dark"
+  data-header-theme="dark"
+  data-hide-fab
+  aria-labelledby="contact-title"
+  tabindex="-1"
+>
+  <!-- ===== palco: texto gigante atrás, foto recortada, frase e botão na frente ===== -->
+  <div class="stage">
+    <p class="stage__giant" aria-hidden="true">
+      <span appParallax="-14" parallaxAxis="x">Seu <em>sorriso</em></span>
+    </p>
 
-      <p class="eyebrow" appReveal>Agende sua avaliação</p>
-      <h2 id="contact-title" class="h2 contact__title" appReveal>
+    <figure class="stage__photo" appImageMask="up">
+      <img
+        ngSrc="/img/dra-leticia-recorte.webp"
+        fill
+        sizes="(min-width: 992px) 38vw, 86vw"
+        alt="Drª. Letícia Oliveira de blazer preto, com os braços cruzados."
+      />
+    </figure>
+
+    <div class="stage__front container">
+      <h2 id="contact-title" class="display stage__title" appReveal>
         Excelência e <em>naturalidade</em> em lentes de resina.
       </h2>
       <p class="lead" appReveal>
         Fale com a Drª. Letícia pelo WhatsApp e escolha a unidade mais conveniente: Barra da Tijuca ou Nova Iguaçu.
       </p>
-
-      <div class="contact__actions" appReveal>
+      <div class="stage__actions" appReveal>
         @if (needsChoice) {
-          <app-location-selector triggerClass="btn btn--light btn--large" message="location">
+          <app-location-selector triggerClass="btn btn--large" message="location">
             <app-icon-whatsapp [size]="22" /> Agendar pelo WhatsApp
           </app-location-selector>
         } @else {
-          <app-whatsapp-button label="Agendar pelo WhatsApp" cta="contato" variant="light" size="large" />
+          <app-whatsapp-button appMagnetic label="Agendar pelo WhatsApp" cta="contato" size="large" />
         }
       </div>
+    </div>
+  </div>
 
-      <ul class="contact__units" role="list" appReveal revealItems>
+  <!-- ===== unidades + formulário ===== -->
+  <div class="container below">
+    <div class="below__units">
+      <ul class="units" role="list" appReveal revealItems>
         @for (loc of locations; track loc.id) {
           <li>
-            <span class="contact__unit-label">Unidade</span>
-            <span class="contact__unit-name">{{ loc.name }}</span>
+            <span class="units__name">{{ loc.name }}</span>
             @if (loc.address) {
-              <span class="contact__unit-address">{{ loc.address }}</span>
+              <span class="units__address">{{ loc.address }}</span>
             }
             <app-whatsapp-button label="Agendar aqui" [locationId]="loc.id" message="location" variant="outline" size="small" />
           </li>
         }
       </ul>
-
       @if (site.instagram) {
-        <a class="contact__social" [href]="site.instagram" target="_blank" rel="noopener" aria-label="Instagram da Drª. Letícia Oliveira (abre em nova aba)">
+        <a class="social" [href]="site.instagram" target="_blank" rel="noopener" aria-label="Instagram da Drª. Letícia Oliveira (abre em nova aba)">
           <app-icon-instagram [size]="20" /> Acompanhe no Instagram
         </a>
       }
@@ -61,16 +77,7 @@
 
       <div class="field">
         <label for="cf-phone">Telefone / WhatsApp</label>
-        <input
-          id="cf-phone"
-          type="tel"
-          inputmode="tel"
-          formControlName="phone"
-          autocomplete="tel"
-          placeholder="(21) 9 0000-0000"
-          [attr.aria-invalid]="invalid('phone')"
-          aria-describedby="cf-phone-err"
-        />
+        <input id="cf-phone" type="tel" inputmode="tel" formControlName="phone" autocomplete="tel" placeholder="(21) 9 0000-0000" [attr.aria-invalid]="invalid('phone')" aria-describedby="cf-phone-err" />
         @if (invalid('phone')) {
           <p class="field__error" id="cf-phone-err">Informe um telefone com DDD.</p>
         }
@@ -118,7 +125,7 @@
         }
       </div>
 
-      <button type="submit" class="btn btn--light contact-form__submit" [disabled]="sending()">
+      <button type="submit" class="btn contact-form__submit" [disabled]="sending()">
         {{ sending() ? 'Enviando…' : 'Enviar' }}
       </button>
 

@@ -72,8 +72,8 @@
   }
 }
 
-// Temas de seção. A cor de fundo vem daqui; com JS, a transição entre seções é feita pelo
-// fundo da página (PageBackgroundComponent) e as seções ficam transparentes.
+// Temas de seção (fundo sólido). A transição entre seções é um degradê no topo de cada uma
+// (data-seam, ver _base.scss) — funciona igual com e sem JS.
 .theme-dark {
   --bg: var(--c-berry);
   --text: var(--c-perola);

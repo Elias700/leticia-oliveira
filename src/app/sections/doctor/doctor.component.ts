@@ -1,6 +1,7 @@
 import { NgOptimizedImage } from '@angular/common';
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { ImageMaskDirective } from '../../core/animations/image-mask.directive';
+import { MagneticDirective } from '../../core/animations/magnetic.directive';
 import { ParallaxDirective } from '../../core/animations/parallax.directive';
 import { RevealDirective } from '../../core/animations/reveal.directive';
 import { SplitTextDirective } from '../../core/animations/split-text.directive';
@@ -8,30 +9,30 @@ import { SITE } from '../../core/data/site-content';
 import { WhatsappButtonComponent } from '../../shared/whatsapp-button/whatsapp-button.component';
 
 /**
- * A Drª. Letícia. Sem dados inventados: formação, cursos e especialidade só aparecem
- * quando preenchidos em site-content.ts. Nunca usa "especialista" sem registro.
+ * A Drª. Letícia — seção editorial calma. Foto de corpo inteiro no consultório (sangra até a borda,
+ * máscara + parallax) e o nome em tipografia gigante sobreposto à foto.
+ * Sem dados inventados: formação, cursos e especialidade só aparecem quando preenchidos.
  */
 @Component({
   selector: 'app-doctor',
-  imports: [NgOptimizedImage, ImageMaskDirective, ParallaxDirective, RevealDirective, SplitTextDirective, WhatsappButtonComponent],
+  imports: [NgOptimizedImage, ImageMaskDirective, MagneticDirective, ParallaxDirective, RevealDirective, SplitTextDirective, WhatsappButtonComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <section id="dra-leticia" class="doctor section" aria-labelledby="doctor-title" tabindex="-1">
-      <div class="container doctor__grid">
-        <div class="doctor__media" appImageMask>
+    <section id="dra-leticia" class="doctor section theme-blush" data-bg="blush" data-seam="light" aria-labelledby="doctor-title" tabindex="-1">
+      <div class="doctor__grid">
+        <figure class="doctor__media" appImageMask="up">
           <img
             class="doctor__img"
             appParallax="6"
-            ngSrc="/img/dra-leticia-retrato-cacau.webp"
+            ngSrc="/img/dra-leticia-consultorio.webp"
             fill
-            sizes="(min-width: 992px) 40vw, 92vw"
-            alt="Drª. Letícia Oliveira sorrindo, de blazer marrom, em retrato com fundo cacau."
+            sizes="(min-width: 992px) 48vw, 100vw"
+            alt="Drª. Letícia Oliveira sorrindo, sentada em uma poltrona no consultório, com luz natural."
           />
-        </div>
+        </figure>
 
         <div class="doctor__content">
-          <p class="eyebrow" appReveal>A Drª.</p>
-          <h2 id="doctor-title" class="h2" appSplitText>Letícia <em>Oliveira</em></h2>
+          <h2 id="doctor-title" class="display doctor__name" appSplitText>Letícia <em>Oliveira</em></h2>
           <p class="doctor__role" appReveal>
             {{ p.title }} · {{ p.cro }}
             @if (p.specialty; as sp) {
@@ -39,12 +40,10 @@ import { WhatsappButtonComponent } from '../../shared/whatsapp-button/whatsapp-b
             }
           </p>
 
-          <div class="prose lead" appReveal>
-            <p>
-              Dedicada às lentes em resina estratificada e à odontologia estética, a Drª. Letícia atende na Barra da
-              Tijuca e em Nova Iguaçu.
-            </p>
-          </div>
+          <p class="lead doctor__intro" appReveal>
+            Dedicada às lentes em resina estratificada e à odontologia estética, a Drª. Letícia atende na Barra da Tijuca
+            e em Nova Iguaçu.
+          </p>
 
           <blockquote class="doctor__quote" appReveal>
             <p>
@@ -69,7 +68,7 @@ import { WhatsappButtonComponent } from '../../shared/whatsapp-button/whatsapp-b
           }
 
           <div appReveal>
-            <app-whatsapp-button label="Agendar com a Drª. Letícia" cta="dra" />
+            <app-whatsapp-button appMagnetic label="Agendar com a Drª. Letícia" cta="dra" size="large" />
           </div>
         </div>
       </div>
@@ -79,58 +78,97 @@ import { WhatsappButtonComponent } from '../../shared/whatsapp-button/whatsapp-b
     :host {
       display: block;
     }
+    .doctor {
+      overflow: hidden;
+    }
     .doctor__grid {
       display: grid;
-      gap: clamp(2.5rem, 2rem + 3vw, 5rem);
+      gap: clamp(2.5rem, 2rem + 3vw, 4rem);
+      max-width: calc(var(--container) + var(--gutter) * 2);
+      margin-inline: auto;
     }
     @media (min-width: 992px) {
       .doctor__grid {
-        grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr);
+        grid-template-columns: minmax(0, 0.95fr) minmax(0, 1fr);
         align-items: center;
+        padding-right: var(--gutter);
       }
     }
     .doctor__media {
       position: relative;
-      aspect-ratio: 3 / 4;
+      aspect-ratio: 4 / 5;
       overflow: hidden;
-      border-radius: var(--radius);
-      background: var(--c-vinho);
+      margin-inline: var(--gutter);
+      border-radius: var(--radius-l);
+      background: var(--c-berry-soft);
+    }
+    @media (min-width: 992px) {
+      .doctor__media {
+        aspect-ratio: 3 / 4;
+        margin: 0;
+        border-radius: 0 var(--radius-l) var(--radius-l) 0;
+      }
     }
     .doctor__img {
       object-fit: cover;
-      object-position: 50% 15%;
+      object-position: 45% 30%;
       top: -7% !important;
       height: 114% !important;
     }
     .doctor__content {
+      position: relative;
+      z-index: 2;
       display: grid;
-      gap: 20px;
+      gap: 24px;
       justify-items: start;
+      padding-inline: var(--gutter);
+    }
+    @media (min-width: 992px) {
+      .doctor__content {
+        padding-inline: 0;
+      }
+      .doctor__name {
+        margin-left: -18%; /* o nome avança sobre a foto (camadas) */
+      }
+    }
+    .doctor__name {
+      font-size: clamp(3.25rem, 1.6rem + 7vw, 8.5rem);
+      line-height: 0.9;
+      color: var(--c-berry);
+    }
+    .doctor__name em {
+      color: var(--c-rosa-profundo);
     }
     .doctor__role {
       font-size: 0.9375rem;
-      letter-spacing: 0.04em;
-      color: var(--text-soft);
+      letter-spacing: 0.05em;
+      color: var(--c-berry);
+    }
+    .doctor__intro {
+      color: var(--c-muted-light);
+      max-width: 46ch;
     }
     .doctor__quote {
-      padding-left: 20px;
-      border-left: 1px solid var(--c-ouro);
+      max-width: 34ch;
+      padding-left: 22px;
+      border-left: 2px solid var(--c-rosa);
       font-family: var(--font-serif);
       font-style: italic;
-      font-size: clamp(1.375rem, 1.15rem + 0.9vw, 1.875rem);
-      line-height: 1.3;
-      color: var(--c-vinho);
+      font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.25rem);
+      line-height: 1.2;
+      color: var(--c-berry);
     }
     .doctor__cv-title {
       margin-bottom: 8px;
       font-family: var(--font-serif);
-      font-size: 1.375rem;
+      font-size: 1.5rem;
       font-weight: 500;
+      color: var(--c-berry);
     }
     .doctor__cv ul {
       display: grid;
       gap: 6px;
-      color: var(--text-soft);
+      color: var(--c-muted-light);
     }
   `,
 })

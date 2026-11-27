@@ -409,3 +409,45 @@ html.lenis body {
     scroll-behavior: auto !important;
   }
 }
+
+// ---------- transição de cor entre seções ----------
+// Sem cortes secos: no respiro do topo de cada seção entra um degradê vindo da cor da seção
+// anterior (data-seam). Puro CSS — igual com JS, sem JS, com reduced-motion e em print.
+[data-seam] {
+  position: relative;
+  isolation: isolate;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: -1;
+    height: var(--seam-h, min(var(--section-y), 24vh));
+    background: linear-gradient(180deg, var(--seam-color) 0%, transparent 100%);
+    pointer-events: none;
+  }
+}
+
+[data-seam='dark'] {
+  --seam-color: var(--c-berry);
+}
+
+[data-seam='light'] {
+  --seam-color: var(--c-perola);
+}
+
+[data-seam='blush'] {
+  --seam-color: var(--c-blush);
+}
+
+// Espaço reservado dos pins (GSAP .pin-spacer) com a cor da seção fixada — no print de página
+// inteira ele lê como continuação da seção, não como um bloco vazio.
+.pin-spacer:has(> [data-bg='blush']) {
+  background: var(--c-blush);
+}
+
+.pin-spacer:has(> [data-bg='dark']) {
+  background: var(--c-berry);
+}

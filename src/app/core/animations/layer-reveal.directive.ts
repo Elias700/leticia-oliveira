@@ -1,4 +1,4 @@
-import { Directive, input } from '@angular/core';
+import { Directive, input, numberAttribute } from '@angular/core';
 import { DESKTOP_QUERY, MOBILE_QUERY } from './scroll-animation.service';
 import { useAnimation } from './use-animation';
 
@@ -7,69 +7,69 @@ export type LayerMode = 'enter' | 'scrub';
 /**
  * Animação de assinatura "camada por camada".
  *
- * A imagem (ou a arte) se forma em camadas translúcidas que se assentam umas sobre as
- * outras até ficar nítida — como a resina estratificada aplicada em camadas.
- * Combina a máscara de baixo para cima do clone (animateLine/animateSlide) com deslocamento
- * e opacidade por camada.
+ * A imagem (ou a arte) se forma em camadas translúcidas que se assentam umas sobre as outras —
+ * como a resina estratificada. Regra de ouro: o conteúdo NUNCA depende da animação. O estado
+ * final (camadas assentadas, etapas legíveis) é o HTML/CSS normal; a animação parte de um
+ * estado "afastado e translúcido", ainda visível.
  *
  * Fontes das camadas:
- * - filhos com [data-layer] (ex.: paths de um SVG) → animados na ordem do DOM;
- * - senão, a <img> do host é clonada (mesma URL já carregada: `currentSrc`, sem download
- *   extra) em 3 camadas no desktop e 2 no celular. As cópias têm aria-hidden e são removidas
- *   no fim.
+ * - filhos com [data-layer] (ex.: paths de um SVG), na ordem do DOM;
+ * - senão, a <img> do host é clonada (mesma URL já carregada: `currentSrc`, sem download extra)
+ *   em 3 camadas no desktop e 2 no celular (aria-hidden, removidas no fim).
  *
  * Modos:
- * - 'enter': uma vez ao entrar na tela (≈0.66s até a imagem nítida);
- * - 'scrub': ligado ao scroll; no desktop (≥ 992px) fixa (pin) o `layerTrigger`; no celular,
- *   sem pin, as camadas e os rótulos ([data-layer-label]) entram em sequência.
- *
- * Só anima transform, opacity e clip-path. Com prefers-reduced-motion nada é criado.
+ * - 'enter': uma vez ao entrar na tela;
+ * - 'scrub': ligado ao scroll; no desktop (≥ 992px) fixa o `layerTrigger` por no máximo ~150% da
+ *   tela e destaca cada etapa ([data-layer-label] recebe .is-active); no celular, sem pin.
  */
-@Directive({
-  selector: '[appLayerReveal]',
-  host: { 'data-anim': 'layer' },
-})
+@Directive({ selector: '[appLayerReveal]' })
 export class LayerRevealDirective {
   readonly appLayerReveal = input<LayerMode | ''>('enter');
   readonly layerTrigger = input<HTMLElement | undefined>(undefined);
-  /** Duração do pin no desktop (modo scrub), em % da altura da tela. */
-  readonly layerPinLength = input(170);
+  /** Duração do pin no desktop (modo scrub), em % da altura da tela (máx. 150). */
+  readonly layerPinLength = input(130, { transform: numberAttribute });
 
   constructor() {
     useAnimation(({ gsap }, el, ctx) => {
       const mode = this.appLayerReveal() || 'enter';
       const own = Array.from(el.querySelectorAll<HTMLElement | SVGElement>('[data-layer]'));
+      const spread = (i: number, n: number, k: number) => (i - (n - 1) / 2) * k; // afasta do centro
 
       if (mode === 'scrub') {
         const trigger = this.layerTrigger() ?? el;
         const labels = Array.from(trigger.querySelectorAll<HTMLElement>('[data-layer-label]'));
         const layers = own.length ? own : [el];
+        const n = layers.length;
         const mm = gsap.matchMedia();
+
         mm.add({ desktop: DESKTOP_QUERY, small: '(max-width: 991.98px)' }, (c) => {
           const desktop = !!c.conditions?.['desktop'];
+          const setActive = (idx: number) => labels.forEach((l, i) => l.classList.toggle('is-active', i <= idx));
           const tl = gsap.timeline({
-            defaults: { ease: desktop ? 'none' : 'out' },
+            defaults: { ease: desktop ? 'none' : 'expo.out' },
             scrollTrigger: desktop
-              ? { trigger, start: 'top top', end: `+=${this.layerPinLength()}%`, pin: true, scrub: 0.8, anticipatePin: 1 }
-              : { trigger: el, start: 'top 75%', once: true },
+              ? {
+                  trigger,
+                  start: 'top top',
+                  end: `+=${Math.min(this.layerPinLength(), 150)}%`,
+                  pin: true,
+                  scrub: 0.7,
+                  anticipatePin: 1,
+                  onUpdate: (self) => setActive(Math.min(labels.length - 1, Math.floor(self.progress * labels.length * 0.999))),
+                  onLeaveBack: () => setActive(-1),
+                }
+              : { trigger: el, start: 'top 78%', once: true, onEnter: () => setActive(labels.length - 1) },
           });
           layers.forEach((layer, i) => {
-            const at = desktop ? i : i * 0.28;
             tl.fromTo(
               layer,
-              { opacity: 0, y: desktop ? 48 : 16 },
-              { opacity: 1, y: 0, duration: desktop ? 1 : 0.5 },
-              at,
+              { y: spread(i, n, desktop ? -70 : -28), opacity: 0.35, scale: 1.06 },
+              { y: 0, opacity: 1, scale: 1, transformOrigin: '50% 50%', duration: desktop ? 1 : 0.8 },
+              desktop ? i * 0.55 : i * 0.12,
             );
-            const label = labels[i];
-            if (label) {
-              tl.fromTo(label, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: desktop ? 0.7 : 0.45 }, at + 0.15);
-              const prev = labels[i - 1];
-              if (desktop && prev) tl.to(prev, { opacity: 0.4, duration: 0.5 }, at + 0.15);
-            }
           });
-          // no fim, todos os rótulos voltam a 100% (contraste) e a composição fica um instante parada
-          if (desktop) tl.to(labels, { opacity: 1, duration: 0.4 }).to({}, { duration: 0.4 });
+          if (desktop) tl.to({}, { duration: 0.4 });
+          return () => setActive(labels.length - 1);
         });
         return () => mm.revert();
       }
@@ -78,13 +78,13 @@ export class LayerRevealDirective {
       if (own.length) {
         gsap.fromTo(
           own,
-          { opacity: 0, y: (i: number) => 16 - Math.min(i, 2) * 4 },
+          { y: (i: number) => spread(i, own.length, -24), opacity: 0.3 },
           {
-            opacity: 1,
             y: 0,
-            duration: 0.5,
-            stagger: 0.08,
-            ease: 'out',
+            opacity: 1,
+            duration: 0.8,
+            stagger: 0.09,
+            ease: 'expo.out',
             scrollTrigger: { trigger: el, start: 'top 88%', once: true },
           },
         );
@@ -118,9 +118,9 @@ export class LayerRevealDirective {
               opacity: (i: number) => (i === last ? 1 : 0.3 + i * 0.2),
               y: 0,
               clipPath: 'inset(0% 0% 0% 0%)',
-              duration: 0.5,
+              duration: 0.6,
               stagger: 0.08,
-              ease: 'out',
+              ease: 'expo.out',
             },
           )
           .to(clones, { opacity: 0, duration: 0.2, ease: 'in' }, '-=0.12')

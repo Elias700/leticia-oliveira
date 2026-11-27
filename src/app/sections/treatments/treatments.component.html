@@ -1,0 +1,42 @@
+<section id="tratamentos" class="treatments section theme-light" data-bg="light" aria-labelledby="treatments-title" tabindex="-1">
+  <div class="container">
+    <h2 id="treatments-title" class="display treatments__title" appSplitText>Cuidado estético, com a mesma <em>delicadeza</em></h2>
+
+    <div class="tx">
+      <ol class="tx__list" role="list">
+        @for (t of items; track t.id; let i = $index) {
+          <li class="tx__item" [class.is-active]="active() === i" (mouseenter)="active.set(i)" (focusin)="active.set(i)" appReveal>
+            <div class="tx__art-mobile">
+              <app-treatment-art [kind]="t.id" />
+            </div>
+            <div class="tx__head">
+              <span class="tx__num" aria-hidden="true">0{{ i + 1 }}</span>
+              <h3 class="tx__name">{{ t.name }}</h3>
+            </div>
+            <div class="tx__body">
+              <p class="tx__text">{{ t.description }}</p>
+              @if (t.id === 'preenchimento-labial') {
+                <p class="tx__note">A indicação, a quantidade e os cuidados são definidos na avaliação.</p>
+              } @else {
+                <p class="tx__note">A indicação é definida na avaliação.</p>
+              }
+              @if (caseFor(t.id); as c) {
+                <app-before-after-reveal [item]="c" />
+              }
+              <app-whatsapp-button label="Saber mais" [message]="t.message" [cta]="t.id" variant="outline" size="small" />
+            </div>
+          </li>
+        }
+      </ol>
+
+      <div class="tx__stage" aria-hidden="true">
+        @for (t of items; track t.id; let i = $index) {
+          <div class="tx__panel" [class.is-active]="active() === i" [class.is-past]="active() > i">
+            <app-treatment-art [kind]="t.id" />
+          </div>
+        }
+        <span class="tx__stage-num">0{{ active() + 1 }}</span>
+      </div>
+    </div>
+  </div>
+</section>

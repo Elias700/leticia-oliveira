@@ -69,10 +69,10 @@ import { WhatsappMessageKey } from '../../core/data/locations';
       z-index: 60;
       min-width: 240px;
       padding: 16px;
-      border: 1px solid rgb(58 36 35 / 12%);
+      border: 1px solid rgb(62 11 38 / 14%);
       border-radius: var(--radius-l);
       background: var(--c-perola);
-      color: var(--c-cacau);
+      color: var(--c-berry);
       box-shadow: var(--shadow-lift);
       transform: translateX(-50%);
       animation: loc-in var(--dur-s) var(--ease-out);
@@ -93,7 +93,7 @@ import { WhatsappMessageKey } from '../../core/data/locations';
       font-weight: 500;
       letter-spacing: 0.2em;
       text-transform: uppercase;
-      color: var(--c-ouro-texto);
+      color: var(--c-rosa-profundo);
     }
     ul {
       display: grid;
@@ -112,7 +112,7 @@ import { WhatsappMessageKey } from '../../core/data/locations';
     }
     .loc-select__link:hover,
     .loc-select__link:focus-visible {
-      background: var(--c-marfim);
+      background: var(--c-blush-soft);
     }
     @keyframes loc-in {
       from {

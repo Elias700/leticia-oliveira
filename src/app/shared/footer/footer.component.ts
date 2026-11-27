@@ -20,7 +20,7 @@ import { WhatsappButtonComponent } from '../whatsapp-button/whatsapp-button.comp
               <img src="/logo/logo-horizontal-clara.svg" alt="" width="242" height="48" loading="lazy" decoding="async" />
             </a>
             <p class="footer__slogan">Excelência e <em>naturalidade</em> em lentes de resina.</p>
-            <app-whatsapp-button label="Agendar avaliação" cta="rodape" variant="light" />
+            <app-whatsapp-button label="Agendar avaliação" cta="rodape" />
           </div>
 
           <nav class="footer__col" aria-label="Links rápidos">
@@ -114,7 +114,7 @@ import { WhatsappButtonComponent } from '../whatsapp-button/whatsapp-button.comp
     }
     .footer {
       padding-block: clamp(4rem, 3rem + 4vw, 7rem) calc(2rem + env(safe-area-inset-bottom));
-      background: var(--c-cacau-2);
+      background: var(--c-berry-deep);
       color: var(--c-perola);
       font-size: 0.9375rem;
     }
@@ -161,7 +161,7 @@ import { WhatsappButtonComponent } from '../whatsapp-button/whatsapp-button.comp
       line-height: 1.15;
     }
     .footer__slogan em {
-      color: var(--c-ouro-claro);
+      color: var(--c-rosa-claro);
     }
     .footer__heading {
       margin-bottom: 16px;
@@ -169,7 +169,7 @@ import { WhatsappButtonComponent } from '../whatsapp-button/whatsapp-button.comp
       font-weight: 500;
       letter-spacing: 0.24em;
       text-transform: uppercase;
-      color: var(--c-ouro-claro);
+      color: var(--c-rosa-claro);
     }
     .footer__col ul {
       display: grid;

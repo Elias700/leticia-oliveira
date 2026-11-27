@@ -13,7 +13,6 @@ import { SeoService } from '../../core/seo/seo.service';
   template: `
     <article class="privacy section">
       <div class="container container--narrow prose">
-        <p class="eyebrow">LGPD</p>
         <h1 class="h2">Política de privacidade</h1>
         <p class="lead">
           Esta política explica como tratamos os dados pessoais de quem visita este site e entra em contato com a
@@ -86,7 +85,7 @@ import { SeoService } from '../../core/seo/seo.service';
       color: var(--text-soft);
     }
     a {
-      color: var(--c-vinho);
+      color: var(--c-rosa-profundo);
     }
   `,
 })

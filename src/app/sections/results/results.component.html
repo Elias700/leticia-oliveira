@@ -1,31 +1,39 @@
-<section id="resultados" class="results section" aria-labelledby="results-title" tabindex="-1">
-  <div class="container">
-    <header class="results__head">
-      <p class="eyebrow" appReveal>Resultados</p>
-      <h2 id="results-title" class="h2" appSplitText>Resultados que parecem <em>seus</em></h2>
-      @if (cases.length) {
-        <p class="lead" appReveal>
-          <span class="results__hint--hover">Passe o mouse para ver o depois.</span>
-          <span class="results__hint--touch">Toque na imagem para ver o depois.</span>
+<section
+  #section
+  id="resultados"
+  class="results theme-dark grain"
+  data-seam="blush"
+  [class.results--gallery]="cases.length"
+  data-bg="dark"
+  data-header-theme="dark"
+  aria-labelledby="results-title"
+  tabindex="-1"
+  appHorizontalScroll
+>
+  @if (cases.length) {
+    <!-- ===== Galeria horizontal de antes e depois ===== -->
+    <div class="results__gallery">
+      <header class="container results__head">
+        <h2 id="results-title" class="display" appSplitText>Resultados que parecem <em>seus</em></h2>
+        <p class="lead">
+          <span class="hint--hover">Passe o mouse para ver o depois.</span>
+          <span class="hint--touch">Toque na imagem para ver o depois.</span>
           Resultados variam de pessoa para pessoa.
         </p>
-      }
-    </header>
+        @if (filters().length) {
+          <div class="results__filters" role="group" aria-label="Filtrar por tratamento">
+            @for (f of filters(); track f.id) {
+              <button type="button" class="results__filter" [attr.aria-pressed]="filter() === f.id" (click)="filter.set(f.id)">
+                {{ f.label }}
+              </button>
+            }
+          </div>
+        }
+      </header>
 
-    @if (cases.length) {
-      @if (filters().length) {
-        <div class="results__filters" role="group" aria-label="Filtrar por tratamento">
-          @for (f of filters(); track f.id) {
-            <button type="button" class="results__filter" [attr.aria-pressed]="filter() === f.id" (click)="filter.set(f.id)">
-              {{ f.label }}
-            </button>
-          }
-        </div>
-      }
-
-      <ul class="results__list" role="list" aria-label="Casos de antes e depois">
-        @for (c of shown(); track c.slug; let i = $index) {
-          <li class="results__card" [class.results__card--offset]="i % 2 === 1" appReveal>
+      <ul class="results__track" role="list" aria-label="Casos de antes e depois" data-htrack>
+        @for (c of shown(); track c.slug) {
+          <li class="results__card" data-hcard data-cursor="Veja">
             <app-before-after-reveal [item]="c" />
             <app-whatsapp-button
               label="Quero um resultado natural assim"
@@ -37,14 +45,49 @@
           </li>
         }
       </ul>
-    } @else {
-      <div class="results__empty" appReveal>
-        <p class="results__empty-text">
-          Cada sorriso é planejado para a pessoa que o usa. Na avaliação, a Drª. Letícia conversa sobre o que você
-          deseja, mostra como o tratamento funciona e explica o que é possível no seu caso.
-        </p>
-        <app-whatsapp-button label="Agendar minha avaliação" message="veneers" cta="resultados" />
+    </div>
+  } @else {
+    <!-- ===== Composição editorial (sem casos autorizados) ===== -->
+    <div class="container">
+      <h2 id="results-title" class="display results__title" appSplitText>Resultados que parecem <em>seus</em></h2>
+
+      <div class="results__editorial">
+        <figure class="results__portrait" appImageMask="up">
+          <img
+            appParallax="7"
+            ngSrc="/img/dra-leticia-preto.webp"
+            fill
+            sizes="(min-width: 992px) 38vw, 92vw"
+            alt="Drª. Letícia Oliveira de blazer preto, em retrato com fundo claro."
+          />
+        </figure>
+
+        <div class="results__copy">
+          <p class="results__quote" appReveal>
+            Cada sorriso é planejado para a pessoa que o usa.
+          </p>
+          <p class="lead" appReveal>
+            Na avaliação, a Drª. Letícia conversa sobre o que você deseja, mostra como o tratamento funciona e explica o
+            que é possível no seu caso.
+          </p>
+
+          <ol class="results__considers" role="list" appReveal revealItems>
+            @for (item of considers; track item.title; let i = $index) {
+              <li>
+                <span class="results__num" aria-hidden="true">0{{ i + 1 }}</span>
+                <div>
+                  <h3>{{ item.title }}</h3>
+                  <p>{{ item.text }}</p>
+                </div>
+              </li>
+            }
+          </ol>
+
+          <div appReveal>
+            <app-whatsapp-button appMagnetic label="Agendar minha avaliação" message="veneers" cta="resultados" size="large" />
+          </div>
+        </div>
       </div>
-    }
-  </div>
+    </div>
+  }
 </section>

@@ -27,10 +27,10 @@ export class SplitTextDirective {
           autoSplit: true,
           onSplit: (self) => {
             gsap.set(el, { visibility: 'visible' });
-            // 0.55 = contraste mínimo de 3.4:1 (texto grande, WCAG AA) mesmo antes de "acender"
+            // palavras "apagadas" (15%) acendem com o scroll; sem JS o texto fica 100% visível
             return gsap.fromTo(
               self.words,
-              { opacity: 0.55 },
+              { opacity: 0.15 },
               {
                 opacity: 1,
                 ease: 'none',
@@ -53,9 +53,9 @@ export class SplitTextDirective {
           gsap.set(el, { visibility: 'visible' });
           return gsap.from(self.lines, {
             yPercent: 110,
-            duration: 0.7,
-            ease: 'out',
-            stagger: 0.06,
+            duration: 0.85,
+            ease: 'expo.out',
+            stagger: 0.07,
             scrollTrigger: { trigger: el, start: 'top 88%', once: true },
           });
         },

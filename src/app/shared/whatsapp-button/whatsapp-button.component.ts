@@ -15,7 +15,6 @@ import { WhatsappIconComponent } from '../icons/icons';
     <a
       class="btn wa-btn"
       [class.btn--outline]="variant() === 'outline'"
-      [class.btn--light]="variant() === 'light'"
       [class.btn--large]="size() === 'large'"
       [class.wa-btn--small]="size() === 'small'"
       [href]="href()"
@@ -50,7 +49,7 @@ export class WhatsappButtonComponent {
   readonly locationId = input<LocationId | undefined>(undefined);
   /** Identifica o ponto do site para métricas: data-cta="whatsapp-<cta>". */
   readonly cta = input('geral');
-  readonly variant = input<'solid' | 'outline' | 'light'>('solid');
+  readonly variant = input<'solid' | 'outline'>('solid');
   readonly size = input<'small' | 'medium' | 'large'>('medium');
 
   protected readonly href = computed(() =>
