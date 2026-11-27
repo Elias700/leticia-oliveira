@@ -130,7 +130,7 @@ button {
 
 .lead {
   font-size: var(--fs-lead);
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1.6;
   color: var(--text-soft);
   text-wrap: pretty;
@@ -180,7 +180,8 @@ button {
   outline: none;
 }
 
-// Grão sutil nas seções escuras (SVG inline, sem download)
+// Grão sutil nas seções escuras: ladrilho pré-gerado de 5 KB (pontos esparsos com alfa),
+// sem filtros SVG nem mix-blend-mode — custo de pintura mínimo.
 .grain {
   position: relative;
   isolation: isolate;
@@ -191,9 +192,8 @@ button {
     inset: 0;
     z-index: 0;
     pointer-events: none;
-    opacity: 0.08;
-    mix-blend-mode: overlay;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background: url('/img/grain.png') repeat;
+    background-size: 128px 128px;
   }
 
   > * {

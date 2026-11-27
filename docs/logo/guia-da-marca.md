@@ -2,36 +2,35 @@
 
 ## Logo aprovada: "Estratos"
 
-Três crescentes empilhados, do mais fino (brilho, em dourado) ao mais encorpado (dentina, em cacau). Juntos, formam a curva suave de um sorriso e lembram o perfil de uma lente em resina: camada por camada, sem desenhar um dente.
+Três crescentes empilhados, do mais fino (brilho, em rosa) ao mais encorpado (dentina, em bordô). Juntos, formam a curva suave de um sorriso e lembram o perfil de uma lente em resina: camada por camada, sem desenhar um dente.
 
 | Arquivo (`public/logo/`) | Uso |
 |---|---|
 | `logo-horizontal.svg` | Header, documentos, assinaturas de e-mail |
 | `logo-empilhada.svg` | Cartões, materiais quadrados, capas |
 | `simbolo.svg` | Favicon, avatar, carimbos, marca d'água discreta |
-| `*-clara.svg` | Sobre fundos escuros (cacau, fotos escuras) |
+| `*-clara.svg` | Sobre fundos escuros (bordô, fotos escuras) |
 | `*-mono.svg` | Uma cor só (gravação, bordado, carimbo). Pode ser recolorida em preto ou branco |
 | `*-1024.png`, `*-2048.png` | Redes sociais e impressão (fundo transparente) |
-| `avatar-instagram.png` | Foto de perfil do Instagram (1080×1080, fundo marfim) |
+| `avatar-instagram.png` | Foto de perfil do Instagram (1080×1080, fundo bordô) |
 
 Todos os SVGs têm o texto convertido em curvas e não dependem de fontes instaladas.
 
-## Cores
+## Cores — paleta "Berry Couture" (redesign premium)
 
 | Nome | HEX | Uso |
 |---|---|---|
-| Pérola | `#FAF8F5` | Fundo principal |
-| Marfim | `#F1ECE4` | Fundo de apoio, avatar |
-| Nude rosado | `#E9D7CC` | Superfícies, ilustrações |
-| Rosé taupe | `#8E6A63` | Camada do meio do símbolo |
-| Vinho | `#5F3C3D` | Destaques, itálicos, linha de apoio |
-| Cacau | `#3A2423` | Texto, CTAs, camada base do símbolo |
-| Taupe | `#6E5752` | Texto secundário |
-| Dourado fosco | `#B0905E` | Camada de brilho, fios finos. **Nunca** em texto sobre fundo claro (2,8:1) |
-| Dourado para texto | `#80633A` | Rótulos pequenos sobre fundo claro (5,3:1) |
-| Dourado claro | `#D6BA8A` | Destaques sobre fundo cacau (contraste ≥ 4,8:1) |
+| Bordô-berry | `#3E0B26` | Base escura (hero, Resultados, CTA final); camada base do símbolo e nome na versão principal |
+| Bordô profundo | `#2A0719` | Rodapé; campos de formulário sobre fundo escuro |
+| Pérola | `#FBF8F6` | Base clara; texto sobre bordô |
+| Blush | `#F5D9DF` | Seções de apoio (Camada por camada, A Drª., Unidades); camada do meio na versão clara |
+| Rosa vibrante (destaque) | `#D9577E` | Itálicos dos títulos grandes, CTAs, números, linhas finas, camada de brilho do símbolo. Pouco e com intenção |
+| Rosa profundo | `#B8365F` | Destaque em texto pequeno sobre pérola (5,3:1); linha de apoio da logo |
+| Rosa claro | `#E57A9B` | Destaque em texto pequeno sobre bordô (5,9:1) |
+| Bordô médio | `#9E2F5E` | Camada do meio do símbolo na versão principal |
+| Tinta | `#111012` | Texto sobre fundos claros; texto dos botões rosa |
 
-Contrastes de texto verificados (WCAG AA): cacau sobre pérola 13,6:1 · vinho sobre pérola 9,0:1 · taupe sobre pérola 6,3:1 · pérola sobre cacau 13,6:1.
+Contrastes verificados (WCAG AA): pérola/bordô 15,5:1 · tinta/pérola 18:1 · tinta sobre o rosa (botões) 5,1:1 · rosa/bordô 4,4:1 (só títulos grandes) · rosa profundo/pérola 5,3:1 · bordô/blush 12,4:1. O rosa vibrante **não** é usado em texto pequeno sobre pérola (3,5:1).
 
 ## Tipografia
 

@@ -15,9 +15,14 @@ import { WhatsappFabComponent } from './shared/whatsapp-fab/whatsapp-fab.compone
     <main #main id="conteudo" tabindex="-1">
       <router-outlet />
     </main>
-    <app-footer />
-    <app-whatsapp-fab />
-    <app-cursor />
+    <!-- fora da primeira dobra: renderizados no HTML, hidratados no tempo ocioso (menos TBT) -->
+    @defer (hydrate on idle) {
+      <app-footer />
+    }
+    @defer (hydrate on idle) {
+      <app-whatsapp-fab />
+      <app-cursor />
+    }
   `,
   styles: `
     main:focus {

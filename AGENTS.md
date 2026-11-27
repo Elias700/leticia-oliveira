@@ -380,3 +380,15 @@ Uma tarefa só está pronta quando:
 - [ ] nada de `src/clone` foi parar no bundle;
 - [ ] o texto respeita a seção 6 (CFO): CRO visível, sem "especialista" sem registro, sem marcas, sem preço, sem promessa, sem medalha/ranking;
 - [ ] a lista de TODOs pendentes foi informada ao usuário.
+
+## 11. Atualização — redesign premium (vale sobre as seções anteriores)
+
+Aprovado pelo usuário (branch `feat/redesign-premium`):
+
+- **Paleta "Berry Couture"** substitui a paleta da seção 5: bordô-berry `#3E0B26`, pérola `#FBF8F6`, rosa vibrante `#D9577E` (destaque, usado pouco), blush `#F5D9DF`, tinta `#111012`. Tokens em `src/styles/_tokens.scss`; guia em `docs/logo/guia-da-marca.md`.
+- **Sem eyebrows**: nenhum texto pequeno em caixa-alta acima dos títulos das seções; o título abre a seção. Informação útil (ex.: o CRO) vai para depois do título.
+- **Ritmo de animação** pode ser mais chamativo que o da seção 4 (entradas de 0.5–0.9s, `expo.out`), desde que continue rápido e fluido e nada importante espere mais de ~0.3s.
+- **Regra de ouro**: nenhuma seção pode depender da animação para ter conteúdo — tudo aparece com JS desativado, com `prefers-reduced-motion` e num print de página inteira.
+- Intro com a logo só no desktop, uma vez por sessão (CSS no `index.html`); no celular o hero aparece direto.
+- Transições entre seções claras e escuras são degradês CSS (`data-seam`), não fundos fixos animados.
+- Seções abaixo do hero, rodapé, botão flutuante e cursor hidratam no tempo ocioso (`@defer (hydrate on idle)`).

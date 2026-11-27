@@ -49,3 +49,20 @@ Por ordem de impacto:
 5. **Casos com autorização** em arquivos originais separados (antes e depois com a mesma luz, ângulo e enquadramento), incluindo **restauração estética** e **preenchimento labial**.
 6. Confirmar quem é a pessoa do close `…492597` (olhos verdes) e se pode ser usada.
 7. Confirmar se o homem das fotos `…586634` / `…590742` pode aparecer (se for sócio, a foto pode entrar na seção "A Drª." com o nome e a função dele).
+
+## Aplicado no redesign (feat/redesign-premium)
+
+| Seção | Imagem aplicada | Arquivo em `public/img/` |
+|---|---|---|
+| Hero | Drª. sorrindo, meio corpo, fundo bordô (máscara que se expande + zoom-out, parallax) | `dra-leticia-sorriso` |
+| Manifesto | Sem foto (tipografia gigante) | — |
+| Lentes em resina | Retrato frontal "a artista" (recortado da arte, sem texto) | `dra-leticia-artista` |
+| Camada por camada | Arte em camadas (símbolo da marca, 4 estratos) — o close do sorriso entra quando houver autorização | — |
+| Resultados | Composição editorial com a Drª. de blazer preto (recorte sem o homem) — os antes e depois entram com autorização | `dra-leticia-preto` |
+| Tratamentos | Arte abstrata por tratamento (SVG na paleta) até chegarem fotos reais | — |
+| A Drª. Letícia | Corpo inteiro no consultório | `dra-leticia-consultorio` |
+| Unidades | Mapa estilizado em linhas finas + nome do bairro em tipografia grande (sem placeholder) | — |
+| CTA final | Recorte com transparência + "Seu sorriso" gigante atrás | `dra-leticia-recorte` |
+| og-image | Drª. sorrindo sobre bordô, logo clara e slogan | `public/og-image.jpg` |
+
+Imagens que **não** foram usadas: o close `…492597` (provável paciente, sem autorização), as fotos com o homem (`…586634`, `…590742` — usado apenas um recorte só da Drª.), as faixas clínicas da arte `…535454` e os pares de antes e depois (aguardando autorização).

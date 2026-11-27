@@ -114,7 +114,7 @@ import { WhatsappButtonComponent } from '../../shared/whatsapp-button/whatsapp-b
     .journey__num {
       font-family: var(--font-serif);
       font-size: clamp(4.5rem, 3rem + 6vw, 9rem);
-      font-weight: 600;
+      font-weight: 500;
       font-variant-numeric: lining-nums;
       line-height: 0.85;
       letter-spacing: -0.03em;
