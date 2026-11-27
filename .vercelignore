@@ -1,0 +1,11 @@
+# Nunca enviar para a Vercel:
+# - originais e fotos de pacientes ainda sem autorização (LGPD / CFO)
+source-images/
+# - espelho do site de referência (terceiros, ~260 MB)
+src/clone/
+# - documentação interna, builds e dependências locais
+docs/
+dist/
+node_modules/
+.angular/
+.vscode/
