@@ -48,3 +48,6 @@ Thumbs.db
 
 # Originais e fotos de pacientes ainda sem autorização (LGPD / CFO) — não versionar
 /source-images/
+
+.vercel
+.env*
