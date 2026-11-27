@@ -1,0 +1,41 @@
+// Breakpoints (mobile-first)
+$bp: (
+  sm: 480px,
+  md: 768px,
+  lg: 992px,
+  xl: 1280px,
+  xxl: 1600px,
+);
+
+@mixin up($name) {
+  @media (min-width: map-get($bp, $name)) {
+    @content;
+  }
+}
+
+@mixin down($name) {
+  @media (max-width: (map-get($bp, $name) - 0.02px)) {
+    @content;
+  }
+}
+
+@mixin hover-device {
+  @media (hover: hover) and (pointer: fine) {
+    @content;
+  }
+}
+
+@mixin reduced-motion {
+  @media (prefers-reduced-motion: reduce) {
+    @content;
+  }
+}
+
+@mixin eyebrow {
+  font-family: var(--font-sans);
+  font-size: var(--fs-eyebrow);
+  font-weight: 500;
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+  line-height: 1.4;
+}

@@ -1,0 +1,31 @@
+<section #section class="layers theme-dark" data-header-theme="dark" aria-labelledby="layers-title">
+  <div class="layers__inner container">
+    <div class="layers__intro">
+      <p class="eyebrow" appReveal>A técnica</p>
+      <h2 id="layers-title" class="h2" appSplitText>Camada por <em>camada</em></h2>
+      <p class="lead" appReveal>
+        A lente em resina estratificada é construída aos poucos, como um dente natural: cada camada tem uma função até o
+        resultado parecer seu.
+      </p>
+    </div>
+
+    <div class="layers__art" appLayerReveal="scrub" [layerTrigger]="section">
+      <svg viewBox="0 0 400 400" aria-hidden="true" focusable="false">
+        <circle class="layers__ring" cx="200" cy="200" r="196" />
+        @for (s of strata; track $index) {
+          <path data-layer [attr.d]="s.d" [attr.fill]="s.color" />
+        }
+      </svg>
+    </div>
+
+    <ol class="layers__steps" role="list">
+      @for (step of steps; track step.title; let i = $index) {
+        <li class="layers__step" data-layer-label>
+          <span class="layers__num" aria-hidden="true">0{{ i + 1 }}</span>
+          <h3 class="layers__step-title">{{ step.title }}</h3>
+          <p>{{ step.text }}</p>
+        </li>
+      }
+    </ol>
+  </div>
+</section>

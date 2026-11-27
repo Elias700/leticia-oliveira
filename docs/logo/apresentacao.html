@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Logo — 3 opções</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --perola: #FAF8F5; --marfim: #F1ECE4; --nude: #E9D7CC; --rose: #8E6A63;
+    --vinho: #5F3C3D; --cacau: #3A2423; --ouro: #B0905E; --ouro-texto: #80633A; --taupe: #6E5752;
+    --serif: 'Cormorant Garamond', Georgia, serif; --sans: 'Jost', system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--perola); color: var(--cacau); font: 400 16px/1.6 var(--sans); }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 48px 16px 96px; }
+  h1, h2, h3 { font-family: var(--serif); font-weight: 500; line-height: 1.1; margin: 0; }
+  h1 { font-size: clamp(2.4rem, 5vw, 4rem); }
+  h1 em, h2 em { font-style: italic; color: var(--vinho); }
+  h2 { font-size: clamp(1.8rem, 3.5vw, 2.6rem); margin-bottom: 8px; }
+  h3 { font-size: 1.35rem; margin: 28px 0 12px; }
+  .eyebrow { font: 500 12px/1 var(--sans); letter-spacing: .28em; text-transform: uppercase; color: var(--ouro-texto); margin-bottom: 14px; }
+  .lead { max-width: 760px; color: var(--taupe); font-size: 1.05rem; }
+  section { border-top: 1px solid rgba(58,36,35,.12); padding-top: 48px; margin-top: 56px; }
+  .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+  .panel { border-radius: 4px; padding: 32px 24px; display: flex; align-items: center; justify-content: center; min-height: 200px; }
+  .panel img { max-width: 100%; height: auto; }
+  .light { background: var(--perola); border: 1px solid rgba(58,36,35,.1); }
+  .ivory { background: var(--marfim); }
+  .dark { background: var(--cacau); color: var(--perola); }
+  .lbl { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--taupe); margin-top: 8px; }
+  .concept { background: var(--marfim); border-left: 2px solid var(--ouro); padding: 16px 20px; margin: 16px 0 8px; max-width: 820px; }
+  /* header mock */
+  .hdr { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 0 20px; height: 72px; border-radius: 4px; }
+  .hdr img { height: 40px; width: auto; }
+  .hdr nav { display: flex; gap: 20px; font-size: 13px; letter-spacing: .06em; }
+  .hdr .cta { font-size: 13px; padding: 10px 16px; border-radius: 999px; background: var(--cacau); color: var(--perola); white-space: nowrap; }
+  .hdr.dark .cta { background: var(--perola); color: var(--cacau); }
+  @media (max-width: 860px) { .hdr nav { display: none; } }
+  /* favicon + avatar */
+  .row { display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-end; }
+  .tab { display: inline-flex; align-items: center; gap: 8px; background: #DEE1E6; color: #222; border-radius: 8px 8px 0 0; padding: 8px 14px; font: 13px system-ui, sans-serif; }
+  .tab.dk { background: #35363A; color: #eee; }
+  .px { image-rendering: pixelated; width: 64px; height: 64px; border: 1px solid rgba(0,0,0,.1); background: #fff; }
+  .avatar { border-radius: 50%; display: block; }
+  .ig { display: flex; align-items: center; gap: 12px; }
+  .ig .ring { padding: 3px; border-radius: 50%; background: conic-gradient(#feda75, #fa7e1e, #d62976, #962fbf, #4f5bd5, #feda75); }
+  .ig .ring img { border: 3px solid #fff; }
+  /* palette */
+  .swatches { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+  .sw { border-radius: 4px; overflow: hidden; border: 1px solid rgba(58,36,35,.1); background: #fff; }
+  .sw div:first-child { height: 84px; }
+  .sw p { margin: 0; padding: 10px 12px; font-size: 13px; line-height: 1.4; }
+  .sw b { display: block; font-weight: 500; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; margin-top: 16px; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid rgba(58,36,35,.1); }
+  .ok { color: #2E6B3F; font-weight: 500; } .no { color: #8A2E2E; font-weight: 500; }
+  .type-specimen .s1 { font-family: var(--serif); font-size: clamp(2.2rem, 5vw, 3.6rem); line-height: 1.05; }
+  .type-specimen .s2 { font-family: var(--sans); font-weight: 300; font-size: 1.1rem; max-width: 640px; }
+  .type-specimen .s3 { font: 500 12px var(--sans); letter-spacing: .3em; text-transform: uppercase; color: var(--ouro-texto); }
+  .note { font-size: 14px; color: var(--taupe); max-width: 820px; }
+  code { font-size: .9em; background: var(--marfim); padding: 1px 5px; border-radius: 3px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="eyebrow">Identidade · proposta para aprovação</p>
+  <h1>Drª. Letícia Oliveira — <em>três caminhos</em> para a logo</h1>
+  <p class="lead">Todas as opções partem do conceito “camada por camada”: a resina estratificada é construída em camadas translúcidas até ficar natural. Cada opção tem versão horizontal, empilhada e símbolo, nas variações principal, clara (para fundos escuros) e monocromática. Os textos já estão convertidos em curvas.</p>
+
+  <!-- ============ PALETA ============ -->
+  <section id="paleta">
+    <p class="eyebrow">Paleta da marca</p>
+    <h2>Pérola, marfim, nude e <em>cacau</em></h2>
+    <p class="lead">O tom profundo veio das fotos da própria Drª. (o fundo cacau/vinho dos retratos e dos posts). Nada de azul hospitalar nem de branco puro.</p>
+    <div class="swatches">
+      <div class="sw"><div style="background:#FAF8F5"></div><p><b>Pérola</b>#FAF8F5 · fundo principal</p></div>
+      <div class="sw"><div style="background:#F1ECE4"></div><p><b>Marfim</b>#F1ECE4 · fundo de apoio</p></div>
+      <div class="sw"><div style="background:#E9D7CC"></div><p><b>Nude rosado</b>#E9D7CC · superfícies</p></div>
+      <div class="sw"><div style="background:#8E6A63"></div><p><b>Rosé taupe</b>#8E6A63 · camadas/ilustração</p></div>
+      <div class="sw"><div style="background:#5F3C3D"></div><p><b>Vinho</b>#5F3C3D · destaque, itálicos</p></div>
+      <div class="sw"><div style="background:#3A2423"></div><p><b>Cacau</b>#3A2423 · texto e CTAs</p></div>
+      <div class="sw"><div style="background:#6E5752"></div><p><b>Taupe</b>#6E5752 · texto secundário</p></div>
+      <div class="sw"><div style="background:#B0905E"></div><p><b>Dourado fosco</b>#B0905E · fios e detalhes (não texto em fundo claro)</p></div>
+      <div class="sw"><div style="background:#80633A"></div><p><b>Dourado texto</b>#80633A · rótulos pequenos</p></div>
+    </div>
+    <table>
+      <thead><tr><th>Combinação</th><th>Contraste</th><th>Uso</th></tr></thead>
+      <tbody>
+        <tr><td>Cacau sobre pérola</td><td>13.60:1</td><td class="ok">Texto e CTAs ✓</td></tr>
+        <tr><td>Cacau sobre nude</td><td>10.34:1</td><td class="ok">Texto ✓</td></tr>
+        <tr><td>Vinho sobre pérola</td><td>9.00:1</td><td class="ok">Texto e destaques ✓</td></tr>
+        <tr><td>Taupe sobre pérola / marfim</td><td>6.29 / 5.67:1</td><td class="ok">Texto secundário ✓</td></tr>
+        <tr><td>Dourado texto sobre pérola / marfim</td><td>5.26 / 4.74:1</td><td class="ok">Rótulos pequenos ✓</td></tr>
+        <tr><td>Pérola sobre cacau</td><td>13.60:1</td><td class="ok">Seções escuras ✓</td></tr>
+        <tr><td>Dourado fosco sobre cacau</td><td>4.80:1</td><td class="ok">Texto em fundo escuro ✓</td></tr>
+        <tr><td>Dourado fosco sobre pérola</td><td>2.83:1</td><td class="no">Só decorativo ✗</td></tr>
+        <tr><td>Rosé taupe sobre pérola</td><td>3.63:1</td><td class="no">Só ilustração / texto ≥ 24px ✗</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ============ TIPOGRAFIA ============ -->
+  <section id="tipografia" class="type-specimen">
+    <p class="eyebrow">Tipografia</p>
+    <h2>Serifada editorial + sans leve</h2>
+    <p class="s3">Lentes em resina · Barra da Tijuca · Nova Iguaçu</p>
+    <p class="s1">Excelência e <em style="color:var(--vinho)">naturalidade</em> em lentes de resina.</p>
+    <p class="s2">Sorrisos que parecem dentes de verdade, respeitando o formato, a cor e a personalidade de cada pessoa.</p>
+    <p class="note"><b>Cormorant Garamond</b> (títulos e logo), © The Cormorant Project Authors. <b>Jost</b> (texto e linha de apoio), © The Jost Project Authors. As duas são distribuídas pelo Google Fonts sob a <b>SIL Open Font License 1.1</b>, com uso comercial livre, inclusive em logo. Os arquivos usados vêm do Fontsource 5.3.0. No site, as fontes serão servidas localmente (<code>font-display: swap</code>).</p>
+  </section>
+
+  <!-- ============ OPÇÃO 1 ============ -->
+  <section id="opcao-1">
+    <p class="eyebrow">Opção 1</p>
+    <h2>Monograma <em>LO</em> em camadas</h2>
+    <div class="concept">O “O” é formado por três camadas translúcidas levemente deslocadas, como a resina sendo aplicada camada por camada. O “L” sólido se assenta por cima: a mão da profissional sobre o material. É clássico, tem cara de assinatura de ateliê e funciona como selo.</div>
+    <h3>Versões</h3>
+    <div class="grid">
+      <div><div class="panel light"><img src="opcao-1/logo-horizontal.svg" alt="Opção 1, horizontal" width="420"></div><p class="lbl">Horizontal · principal</p></div>
+      <div><div class="panel dark"><img src="opcao-1/logo-horizontal-clara.svg" alt="Opção 1, horizontal clara" width="420"></div><p class="lbl">Horizontal · clara</p></div>
+      <div><div class="panel ivory"><img src="opcao-1/logo-horizontal-mono.svg" alt="Opção 1, horizontal mono" width="420"></div><p class="lbl">Horizontal · mono</p></div>
+      <div><div class="panel light"><img src="opcao-1/logo-empilhada.svg" alt="Opção 1, empilhada" width="300"></div><p class="lbl">Empilhada · principal</p></div>
+      <div><div class="panel dark"><img src="opcao-1/logo-empilhada-clara.svg" alt="Opção 1, empilhada clara" width="300"></div><p class="lbl">Empilhada · clara</p></div>
+      <div><div class="panel light"><img src="opcao-1/simbolo.svg" alt="Opção 1, símbolo" width="180"></div><p class="lbl">Símbolo grande</p></div>
+    </div>
+    <h3>No header (40px de altura)</h3>
+    <div class="hdr light"><img src="opcao-1/logo-horizontal.svg" alt=""><nav><span>Lentes em resina</span><span>Resultados</span><span>Unidades</span></nav><span class="cta">Agendar avaliação</span></div>
+    <div class="hdr dark" style="margin-top:8px"><img src="opcao-1/logo-horizontal-clara.svg" alt=""><nav><span>Lentes em resina</span><span>Resultados</span><span>Unidades</span></nav><span class="cta">Agendar avaliação</span></div>
+    <h3>Favicon e avatar</h3>
+    <div class="row">
+      <div><span class="tab"><img src="opcao-1/simbolo.svg" width="16" height="16" alt="">Drª. Letícia Oliveira</span><p class="lbl">Aba clara · 16px</p></div>
+      <div><span class="tab dk"><img src="opcao-1/simbolo-clara.svg" width="16" height="16" alt="">Drª. Letícia Oliveira</span><p class="lbl">Aba escura · 16px</p></div>
+      <div><img class="px" src="opcao-1/preview/favicon-16.png" alt=""><p class="lbl">16px real (4×)</p></div>
+      <div><img class="px" src="opcao-1/preview/favicon-32.png" alt=""><p class="lbl">32px real (2×)</p></div>
+      <div class="ig"><span class="ring"><img class="avatar" src="opcao-1/preview/avatar-instagram.png" width="110" height="110" alt=""></span><img class="avatar" src="opcao-1/preview/avatar-instagram.png" width="32" height="32" alt=""><p class="lbl">Instagram · 110 / 32px</p></div>
+    </div>
+  </section>
+
+  <!-- ============ OPÇÃO 2 ============ -->
+  <section id="opcao-2">
+    <p class="eyebrow">Opção 2</p>
+    <h2>Símbolo abstrato <em>Estratos</em></h2>
+    <div class="concept">Três crescentes empilhados, do mais fino (brilho, em dourado) ao mais encorpado (dentina, em cacau). Juntos, desenham a curva suave de um sorriso e lembram o perfil de uma lente vista de lado, sem desenhar um dente. É a opção mais moderna e mais legível em tamanho pequeno.</div>
+    <h3>Versões</h3>
+    <div class="grid">
+      <div><div class="panel light"><img src="opcao-2/logo-horizontal.svg" alt="Opção 2, horizontal" width="420"></div><p class="lbl">Horizontal · principal</p></div>
+      <div><div class="panel dark"><img src="opcao-2/logo-horizontal-clara.svg" alt="Opção 2, horizontal clara" width="420"></div><p class="lbl">Horizontal · clara</p></div>
+      <div><div class="panel ivory"><img src="opcao-2/logo-horizontal-mono.svg" alt="Opção 2, horizontal mono" width="420"></div><p class="lbl">Horizontal · mono</p></div>
+      <div><div class="panel light"><img src="opcao-2/logo-empilhada.svg" alt="Opção 2, empilhada" width="300"></div><p class="lbl">Empilhada · principal</p></div>
+      <div><div class="panel dark"><img src="opcao-2/logo-empilhada-clara.svg" alt="Opção 2, empilhada clara" width="300"></div><p class="lbl">Empilhada · clara</p></div>
+      <div><div class="panel light"><img src="opcao-2/simbolo.svg" alt="Opção 2, símbolo" width="180"></div><p class="lbl">Símbolo grande</p></div>
+    </div>
+    <h3>No header (40px de altura)</h3>
+    <div class="hdr light"><img src="opcao-2/logo-horizontal.svg" alt=""><nav><span>Lentes em resina</span><span>Resultados</span><span>Unidades</span></nav><span class="cta">Agendar avaliação</span></div>
+    <div class="hdr dark" style="margin-top:8px"><img src="opcao-2/logo-horizontal-clara.svg" alt=""><nav><span>Lentes em resina</span><span>Resultados</span><span>Unidades</span></nav><span class="cta">Agendar avaliação</span></div>
+    <h3>Favicon e avatar</h3>
+    <div class="row">
+      <div><span class="tab"><img src="opcao-2/simbolo.svg" width="16" height="16" alt="">Drª. Letícia Oliveira</span><p class="lbl">Aba clara · 16px</p></div>
+      <div><span class="tab dk"><img src="opcao-2/simbolo-clara.svg" width="16" height="16" alt="">Drª. Letícia Oliveira</span><p class="lbl">Aba escura · 16px</p></div>
+      <div><img class="px" src="opcao-2/preview/favicon-16.png" alt=""><p class="lbl">16px real (4×)</p></div>
+      <div><img class="px" src="opcao-2/preview/favicon-32.png" alt=""><p class="lbl">32px real (2×)</p></div>
+      <div class="ig"><span class="ring"><img class="avatar" src="opcao-2/preview/avatar-instagram.png" width="110" height="110" alt=""></span><img class="avatar" src="opcao-2/preview/avatar-instagram.png" width="32" height="32" alt=""><p class="lbl">Instagram · 110 / 32px</p></div>
+    </div>
+  </section>
+
+  <!-- ============ OPÇÃO 3 ============ -->
+  <section id="opcao-3">
+    <p class="eyebrow">Opção 3</p>
+    <h2>Logotipo tipográfico com o <em>O</em> em camadas</h2>
+    <div class="concept">O nome é o protagonista, como a assinatura que a Drª. já usa nas fotos. O único detalhe é o “O” de Oliveira, construído em três camadas translúcidas. Sozinho, esse “O” vira o símbolo do favicon e do avatar. É a opção mais discreta e editorial.</div>
+    <h3>Versões</h3>
+    <div class="grid">
+      <div><div class="panel light"><img src="opcao-3/logo-horizontal.svg" alt="Opção 3, horizontal" width="420"></div><p class="lbl">Horizontal · principal</p></div>
+      <div><div class="panel dark"><img src="opcao-3/logo-horizontal-clara.svg" alt="Opção 3, horizontal clara" width="420"></div><p class="lbl">Horizontal · clara</p></div>
+      <div><div class="panel ivory"><img src="opcao-3/logo-horizontal-mono.svg" alt="Opção 3, horizontal mono" width="420"></div><p class="lbl">Horizontal · mono</p></div>
+      <div><div class="panel light"><img src="opcao-3/logo-empilhada.svg" alt="Opção 3, empilhada" width="260"></div><p class="lbl">Empilhada · principal</p></div>
+      <div><div class="panel dark"><img src="opcao-3/logo-empilhada-clara.svg" alt="Opção 3, empilhada clara" width="260"></div><p class="lbl">Empilhada · clara</p></div>
+      <div><div class="panel light"><img src="opcao-3/simbolo.svg" alt="Opção 3, símbolo" width="180"></div><p class="lbl">Símbolo grande</p></div>
+    </div>
+    <h3>No header (40px de altura)</h3>
+    <div class="hdr light"><img src="opcao-3/logo-horizontal.svg" alt=""><nav><span>Lentes em resina</span><span>Resultados</span><span>Unidades</span></nav><span class="cta">Agendar avaliação</span></div>
+    <div class="hdr dark" style="margin-top:8px"><img src="opcao-3/logo-horizontal-clara.svg" alt=""><nav><span>Lentes em resina</span><span>Resultados</span><span>Unidades</span></nav><span class="cta">Agendar avaliação</span></div>
+    <h3>Favicon e avatar</h3>
+    <div class="row">
+      <div><span class="tab"><img src="opcao-3/simbolo.svg" width="16" height="16" alt="">Drª. Letícia Oliveira</span><p class="lbl">Aba clara · 16px</p></div>
+      <div><span class="tab dk"><img src="opcao-3/simbolo-clara.svg" width="16" height="16" alt="">Drª. Letícia Oliveira</span><p class="lbl">Aba escura · 16px</p></div>
+      <div><img class="px" src="opcao-3/preview/favicon-16.png" alt=""><p class="lbl">16px real (4×)</p></div>
+      <div><img class="px" src="opcao-3/preview/favicon-32.png" alt=""><p class="lbl">32px real (2×)</p></div>
+      <div class="ig"><span class="ring"><img class="avatar" src="opcao-3/preview/avatar-instagram.png" width="110" height="110" alt=""></span><img class="avatar" src="opcao-3/preview/avatar-instagram.png" width="32" height="32" alt=""><p class="lbl">Instagram · 110 / 32px</p></div>
+    </div>
+  </section>
+
+  <section>
+    <p class="eyebrow">Observações</p>
+    <p class="note">A linha de apoio está como “LENTES EM RESINA”. Se for preciso, ela pode virar “ODONTOLOGIA ESTÉTICA”. O nome aparece sem “Drª.” na logo, e o título entra no texto do site e no CRO, que sempre fica visível. Esta página é só para avaliação e não entra no bundle do site.</p>
+  </section>
+</div>
+</body>
+</html>

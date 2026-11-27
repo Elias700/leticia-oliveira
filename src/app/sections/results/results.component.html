@@ -1,0 +1,50 @@
+<section id="resultados" class="results section" aria-labelledby="results-title" tabindex="-1">
+  <div class="container">
+    <header class="results__head">
+      <p class="eyebrow" appReveal>Resultados</p>
+      <h2 id="results-title" class="h2" appSplitText>Resultados que parecem <em>seus</em></h2>
+      @if (cases.length) {
+        <p class="lead" appReveal>
+          <span class="results__hint--hover">Passe o mouse para ver o depois.</span>
+          <span class="results__hint--touch">Toque na imagem para ver o depois.</span>
+          Resultados variam de pessoa para pessoa.
+        </p>
+      }
+    </header>
+
+    @if (cases.length) {
+      @if (filters().length) {
+        <div class="results__filters" role="group" aria-label="Filtrar por tratamento">
+          @for (f of filters(); track f.id) {
+            <button type="button" class="results__filter" [attr.aria-pressed]="filter() === f.id" (click)="filter.set(f.id)">
+              {{ f.label }}
+            </button>
+          }
+        </div>
+      }
+
+      <ul class="results__list" role="list" aria-label="Casos de antes e depois">
+        @for (c of shown(); track c.slug; let i = $index) {
+          <li class="results__card" [class.results__card--offset]="i % 2 === 1" appReveal>
+            <app-before-after-reveal [item]="c" />
+            <app-whatsapp-button
+              label="Quero um resultado natural assim"
+              [message]="messageFor(c)"
+              [cta]="'caso-' + c.slug"
+              variant="outline"
+              size="small"
+            />
+          </li>
+        }
+      </ul>
+    } @else {
+      <div class="results__empty" appReveal>
+        <p class="results__empty-text">
+          Cada sorriso é planejado para a pessoa que o usa. Na avaliação, a Drª. Letícia conversa sobre o que você
+          deseja, mostra como o tratamento funciona e explica o que é possível no seu caso.
+        </p>
+        <app-whatsapp-button label="Agendar minha avaliação" message="veneers" cta="resultados" />
+      </div>
+    }
+  </div>
+</section>

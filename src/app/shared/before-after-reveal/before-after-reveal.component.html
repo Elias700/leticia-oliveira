@@ -1,0 +1,76 @@
+<figure class="ba" [class.is-after]="showAfter()" [class.is-compare]="compare()" [class.is-touched]="interacted()">
+  <div
+    #media
+    class="ba__media"
+    tabindex="0"
+    [style.aspect-ratio]="ratio()"
+    [attr.role]="compare() ? 'slider' : 'button'"
+    [attr.aria-pressed]="compare() ? null : showAfter()"
+    [attr.aria-label]="mediaLabel()"
+    [attr.aria-valuemin]="compare() ? 0 : null"
+    [attr.aria-valuemax]="compare() ? 100 : null"
+    [attr.aria-valuenow]="compare() ? position() : null"
+    [attr.aria-valuetext]="compare() ? 'Depois visível em ' + position() + '% da imagem' : null"
+    (mouseenter)="onEnter()"
+    (mouseleave)="onLeave()"
+    (pointermove)="onPointerMove($event)"
+    (click)="onClick()"
+    (focus)="onFocus()"
+    (blur)="onBlur()"
+    (keydown)="onKeydown($event)"
+  >
+    <img
+      class="ba__img"
+      [ngSrc]="item().before"
+      fill
+      [sizes]="sizes()"
+      [alt]="item().altBefore"
+      [attr.aria-hidden]="showAfter() && !compare() ? 'true' : null"
+    />
+    <div class="ba__after">
+      <img
+        class="ba__img"
+        [ngSrc]="item().after"
+        fill
+        [sizes]="sizes()"
+        [alt]="item().altAfter"
+        [attr.aria-hidden]="!showAfter() && !compare() ? 'true' : null"
+      />
+    </div>
+
+    <span class="ba__band" style="--i: 0" aria-hidden="true"></span>
+    <span class="ba__band" style="--i: 1" aria-hidden="true"></span>
+    <span class="ba__band" style="--i: 2" aria-hidden="true"></span>
+
+    <span class="ba__divider" aria-hidden="true"><span class="ba__knob"></span></span>
+
+    <span class="ba__tag ba__tag--before" aria-hidden="true">Antes</span>
+    <span class="ba__tag ba__tag--after" aria-hidden="true">Depois</span>
+    <span class="ba__id">{{ identification }}</span>
+
+    @if (!interacted()) {
+      <span class="ba__hint" aria-hidden="true">
+        {{ hoverDevice() ? 'Passe o mouse para ver o resultado' : 'Toque para ver o resultado' }}
+      </span>
+    }
+  </div>
+
+  <div class="ba__controls">
+    <button type="button" class="ba__btn ba__btn--toggle" [attr.aria-pressed]="showAfter()" (click)="toggle()">
+      {{ showAfter() ? 'Ver antes' : 'Ver depois' }}
+    </button>
+    <button type="button" class="ba__btn ba__btn--compare" [attr.aria-pressed]="compare()" (click)="toggleCompare()">
+      {{ compare() ? 'Sair da comparação' : 'Comparar' }}
+    </button>
+  </div>
+
+  <p class="sr-only" aria-live="polite">{{ announcement() }}</p>
+
+  <figcaption class="ba__caption">
+    <span class="ba__title">{{ item().title }}</span>
+    @if (item().caption) {
+      <span class="ba__text">{{ item().caption }}</span>
+    }
+    <span class="ba__note">Resultados variam de pessoa para pessoa.</span>
+  </figcaption>
+</figure>

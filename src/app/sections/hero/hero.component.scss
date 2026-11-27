@@ -1,0 +1,291 @@
+@use 'mixins' as *;
+
+:host {
+  display: block;
+}
+
+.hero {
+  position: relative;
+  display: grid;
+  min-height: 100vh; // fallback
+  min-height: 100svh;
+  padding-top: var(--header-h);
+  overflow: hidden;
+  background: var(--c-cacau);
+  color: var(--c-perola);
+
+  &:focus {
+    outline: none;
+  }
+
+  @include up(lg) {
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+    align-items: center;
+    gap: clamp(2rem, 4vw, 5rem);
+    padding-inline: var(--gutter);
+    padding-bottom: 48px;
+    max-width: calc(var(--container) + var(--gutter) * 2);
+    margin-inline: auto;
+    background: transparent;
+    color: var(--c-cacau);
+  }
+}
+
+// ---------- foto ----------
+// Celular: foto atrás do texto, cobrindo a hero, com overlay cacau embaixo.
+.hero__media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      180deg,
+      rgb(46 28 27 / 0%) 14%,
+      rgb(46 28 27 / 62%) 38%,
+      rgb(46 28 27 / 90%) 56%,
+      rgb(46 28 27 / 100%) 80%
+    );
+  }
+
+  @include up(lg) {
+    position: relative;
+    inset: auto;
+    order: 2;
+    height: min(calc(100svh - var(--header-h) - 64px), 860px);
+    min-height: 520px;
+
+    &::after {
+      display: none;
+    }
+  }
+}
+
+.hero__frame {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+
+  @include up(lg) {
+    border-radius: var(--radius);
+  }
+}
+
+// A foto é pintada nítida desde o primeiro quadro (LCP imediato); o efeito de camadas
+// acontece por cima, só com transform e opacity (animação no compositor, não depende do JS).
+.hero__img {
+  object-fit: cover;
+  object-position: 42% 18%;
+
+  @include up(lg) {
+    object-position: 50% 30%;
+  }
+}
+
+// Camadas translúcidas (nude, pérola, dourado) que se assentam em sequência e se dissolvem
+.hero__layer {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  transform-origin: 50% 100%;
+  opacity: 0;
+  animation: hero-layer 0.66s var(--ease-out) both;
+  animation-delay: calc(var(--i) * 0.08s);
+  will-change: transform, opacity;
+
+  &:nth-of-type(1) {
+    background: rgb(233 215 204 / 55%);
+  }
+
+  &:nth-of-type(2) {
+    background: rgb(250 248 245 / 40%);
+  }
+
+  &:nth-of-type(3) {
+    background: rgb(176 144 94 / 25%);
+  }
+}
+
+.hero__layer--desk {
+  display: none;
+
+  @include up(md) {
+    display: block;
+  }
+}
+
+@keyframes hero-layer {
+  0% {
+    transform: translateY(16px) scaleY(0.2);
+    opacity: 0;
+  }
+  45% {
+    transform: none;
+    opacity: 1;
+  }
+  100% {
+    transform: none;
+    opacity: 0;
+  }
+}
+
+// ---------- texto ----------
+.hero__content {
+  position: relative;
+  z-index: 1;
+  align-self: end;
+  display: grid;
+  gap: 14px;
+  justify-items: start;
+  padding: 24px var(--gutter) calc(88px + env(safe-area-inset-bottom));
+
+  @include up(lg) {
+    align-self: center;
+    gap: 22px;
+    padding: 0;
+  }
+
+  > * {
+    animation: hero-up 0.6s var(--ease-out) both;
+  }
+}
+
+.hero__eyebrow {
+  color: var(--c-ouro-claro);
+  animation-delay: 0s !important;
+
+  @include up(lg) {
+    color: var(--c-ouro-texto);
+  }
+}
+
+.hero__slogan {
+  max-width: 13ch;
+  font-size: clamp(2.25rem, 1.2rem + 5.4vw, 5.6rem);
+  animation: none !important;
+
+  em {
+    color: var(--c-ouro-claro);
+
+    @include up(lg) {
+      color: var(--c-vinho);
+    }
+  }
+}
+
+// Slogan, h1 e apoio: visíveis desde o primeiro quadro (LCP); só "assentam" no lugar.
+.hero__word {
+  display: inline-block;
+  animation: hero-settle 0.55s var(--ease-out) both;
+  animation-delay: calc(0.04s + var(--o) * 0.04s);
+}
+
+.hero__title,
+.hero__support {
+  animation-name: hero-settle !important;
+}
+
+.hero__title {
+  max-width: 30ch;
+  font-family: var(--font-sans);
+  font-size: clamp(1rem, 0.95rem + 0.3vw, 1.25rem);
+  font-weight: 400;
+  line-height: 1.45;
+  letter-spacing: 0.01em;
+  animation-delay: 0.14s !important;
+}
+
+.hero__support {
+  max-width: 40ch;
+  font-size: var(--fs-body);
+  font-weight: 400; // mesma fonte pré-carregada do corpo (evita um redesenho tardio no LCP)
+  color: #e3d6cf;
+  animation-delay: 0.18s !important;
+
+  @include up(lg) {
+    color: var(--c-taupe);
+    font-size: var(--fs-lead);
+  }
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+  margin-top: 6px;
+  animation-delay: 0.22s !important;
+
+  ::ng-deep .btn {
+    --btn-bg: var(--c-perola);
+    --btn-fg: var(--c-cacau);
+    --btn-border: var(--c-perola);
+
+    @include up(lg) {
+      --btn-bg: var(--c-cacau);
+      --btn-fg: var(--c-perola);
+      --btn-border: var(--c-cacau);
+    }
+  }
+}
+
+.hero__more {
+  display: none;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-weight: 500;
+  text-decoration: none;
+
+  @include up(lg) {
+    display: inline-flex;
+  }
+
+  app-icon-arrow {
+    transition: transform var(--dur-s) var(--ease-out);
+  }
+
+  &:hover app-icon-arrow {
+    transform: translateX(4px);
+  }
+}
+
+.hero__cro {
+  font-size: 0.8125rem;
+  letter-spacing: 0.08em;
+  color: #e3d6cf;
+  animation-delay: 0.26s !important;
+
+  @include up(lg) {
+    color: var(--c-taupe);
+  }
+}
+
+@keyframes hero-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+@keyframes hero-settle {
+  from {
+    transform: translateY(14px);
+  }
+}
+
+// Celulares baixos (ex.: 375×667): compacta para caber em 100svh
+@media (max-width: 991.98px) and (max-height: 700px) {
+  .hero__content {
+    gap: 10px;
+    padding-bottom: calc(80px + env(safe-area-inset-bottom));
+  }
+
+  .hero__slogan {
+    font-size: 2.125rem;
+  }
+}

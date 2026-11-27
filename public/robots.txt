@@ -1,0 +1,7 @@
+# Pré-lançamento: as páginas saem com <meta name="robots" content="noindex, nofollow">
+# (SITE.launched = false). O rastreio fica liberado para que os buscadores leiam o noindex.
+# TODO no lançamento: adicionar a linha abaixo com o domínio definitivo e publicar o sitemap
+# (modelo em docs/lancamento.md):
+#   Sitemap: https://<domínio-definitivo>/sitemap.xml
+User-agent: *
+Allow: /

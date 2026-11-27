@@ -1,0 +1,290 @@
+@use 'mixins' as *;
+
+:host {
+  display: contents;
+}
+
+.header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 40;
+  height: var(--header-h);
+  color: var(--c-cacau);
+  transition:
+    transform var(--dur-m) var(--ease-out),
+    background-color var(--dur-s) var(--ease-out),
+    color var(--dur-s) var(--ease-out),
+    border-color var(--dur-s) var(--ease-out);
+  border-bottom: 1px solid transparent;
+  background: rgb(250 248 245 / 96%);
+
+  @include up(lg) {
+    background: transparent;
+  }
+
+  &.is-scrolled {
+    background: rgb(250 248 245 / 96%);
+    border-bottom-color: var(--line);
+  }
+
+  &.is-hidden {
+    transform: translateY(-100%);
+  }
+
+  &.is-dark {
+    color: var(--c-perola);
+    background: rgb(58 36 35 / 96%);
+    border-bottom-color: rgb(250 248 245 / 12%);
+  }
+
+  &.is-menu-open {
+    background: var(--c-perola);
+    border-bottom-color: var(--line);
+  }
+}
+
+.header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  height: 100%;
+  max-width: calc(var(--container) + var(--gutter) * 2);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.header__logo {
+  display: inline-flex;
+  align-items: center;
+  height: 44px;
+  flex-shrink: 0;
+
+  app-logo {
+    height: 34px;
+
+    @include up(lg) {
+      height: 40px;
+    }
+  }
+
+  // Abaixo do tamanho mínimo da linha de apoio (guia da marca), ela é omitida no header
+  @include down(md) {
+    ::ng-deep .logo__tag {
+      display: none;
+    }
+  }
+}
+
+// ---------- nav desktop ----------
+.header__nav {
+  display: none;
+
+  @include up(xl) {
+    display: block;
+  }
+
+  ul {
+    display: flex;
+    gap: clamp(16px, 1.6vw, 30px);
+  }
+}
+
+// Hover do clone (initNavItemHover): o texto sobe e uma cópia entra por baixo
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 0.875rem;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+}
+
+.nav-link__clip {
+  display: inline-block;
+  overflow: hidden;
+  line-height: 1.4;
+}
+
+.nav-link__text {
+  position: relative;
+  display: inline-block;
+
+  &::after {
+    content: attr(data-text);
+    content: attr(data-text) / ''; // cópia decorativa: não é lida por leitores de tela
+    position: absolute;
+    left: 0;
+    top: 100%;
+  }
+
+  @include hover-device {
+    transition: transform var(--dur-m) var(--ease-out);
+  }
+}
+
+@include hover-device {
+  .nav-link:hover .nav-link__text {
+    transform: translateY(-100%);
+  }
+}
+
+// ---------- ações ----------
+.header__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.header__cta {
+  display: none;
+
+  @include up(md) {
+    display: inline-flex;
+  }
+}
+
+.header__wa-icon,
+.header__burger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+}
+
+.header__wa-icon {
+  color: inherit;
+
+  @include up(md) {
+    display: none;
+  }
+}
+
+.header__burger {
+  position: relative;
+  flex-direction: column;
+  gap: 6px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+
+  @include up(xl) {
+    display: none;
+  }
+}
+
+.header__burger-line {
+  display: block;
+  width: 22px;
+  height: 1.5px;
+  background: currentColor;
+  transition: transform var(--dur-m) var(--ease-in-out);
+}
+
+.is-menu-open .header__burger-line:first-of-type {
+  transform: translateY(3.75px) rotate(45deg);
+}
+
+.is-menu-open .header__burger-line:last-of-type {
+  transform: translateY(-3.75px) rotate(-45deg);
+}
+
+// ---------- menu mobile em tela cheia ----------
+.menu {
+  position: fixed;
+  inset: 0;
+  z-index: 35;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 32px;
+  padding: calc(var(--header-h) + 24px) var(--gutter) calc(24px + env(safe-area-inset-bottom));
+  overflow-y: auto;
+  background: var(--c-perola);
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    opacity var(--dur-m) var(--ease-out),
+    visibility 0s linear var(--dur-m);
+
+  &.is-open {
+    visibility: visible;
+    opacity: 1;
+    transition:
+      opacity var(--dur-m) var(--ease-out),
+      visibility 0s;
+  }
+
+  @include up(xl) {
+    display: none;
+  }
+}
+
+.menu__nav ul {
+  display: grid;
+  gap: 4px;
+}
+
+.menu__link {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 1.5rem + 3vw, 3rem);
+  line-height: 1.1;
+  text-decoration: none;
+}
+
+// itens entram em sequência (clone: animateTextH/ctn no menu) — rápido
+.menu li,
+.menu__footer {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity var(--dur-m) var(--ease-out),
+    transform var(--dur-m) var(--ease-out);
+}
+
+.menu.is-open li,
+.menu.is-open .menu__footer {
+  opacity: 1;
+  transform: none;
+  transition-delay: calc(var(--i, 0) * 0.04s + 0.05s);
+}
+
+.menu__footer {
+  display: grid;
+  gap: 20px;
+  justify-items: start;
+}
+
+.menu__units {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+}
+
+.menu__unit {
+  display: grid;
+  min-height: 44px;
+  text-decoration: none;
+}
+
+.menu__unit-label {
+  @include eyebrow;
+  color: var(--c-ouro-texto);
+}
+
+.menu__unit-name {
+  font-family: var(--font-serif);
+  font-size: 1.375rem;
+  line-height: 1.2;
+}
+
+.menu__cro {
+  font-size: var(--fs-small);
+  color: var(--c-taupe);
+}

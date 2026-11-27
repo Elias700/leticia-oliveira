@@ -1,0 +1,114 @@
+@use 'mixins' as *;
+
+:host {
+  display: block;
+}
+
+.results__head {
+  display: grid;
+  gap: 16px;
+  max-width: 760px;
+  margin-bottom: clamp(2rem, 1.5rem + 2vw, 3.5rem);
+}
+
+.results__hint--touch {
+  @include hover-device {
+    display: none;
+  }
+}
+
+.results__hint--hover {
+  display: none;
+
+  @include hover-device {
+    display: inline;
+  }
+}
+
+.results__filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 32px;
+}
+
+.results__filter {
+  min-height: 44px;
+  padding: 8px 18px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  font-size: 0.875rem;
+
+  &[aria-pressed='true'] {
+    background: var(--c-cacau);
+    border-color: var(--c-cacau);
+    color: var(--c-perola);
+  }
+}
+
+// Celular: carrossel com swipe (scroll-snap nativo, sem dependências)
+.results__list {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 86%;
+  gap: 16px;
+  margin-inline: calc(var(--gutter) * -1);
+  padding-inline: var(--gutter);
+  padding-bottom: 12px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--gutter);
+  scrollbar-width: thin;
+
+  @include up(md) {
+    grid-auto-columns: 60%;
+  }
+
+  // Desktop: grid editorial assimétrico (alturas alternadas)
+  @include up(lg) {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(2rem, 1rem + 3vw, 4.5rem) clamp(1.5rem, 1rem + 2vw, 3rem);
+    margin-inline: 0;
+    padding: 0;
+    overflow: visible;
+  }
+}
+
+.results__card {
+  display: grid;
+  gap: 16px;
+  align-content: start;
+  justify-items: start;
+  scroll-snap-align: start;
+
+  > app-before-after-reveal {
+    width: 100%;
+  }
+}
+
+.results__card--offset {
+  @include up(lg) {
+    margin-top: clamp(3rem, 2rem + 4vw, 7rem);
+  }
+}
+
+.results__empty {
+  display: grid;
+  gap: 24px;
+  justify-items: start;
+  max-width: 760px;
+  padding: clamp(1.5rem, 1rem + 2vw, 2.5rem);
+  border: 1px solid var(--line);
+  border-left: 2px solid var(--c-ouro);
+  border-radius: var(--radius);
+  background: var(--c-marfim);
+}
+
+.results__empty-text {
+  font-family: var(--font-serif);
+  font-size: clamp(1.375rem, 1.15rem + 0.9vw, 1.875rem);
+  line-height: 1.3;
+}

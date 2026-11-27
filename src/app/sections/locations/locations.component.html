@@ -1,0 +1,96 @@
+<section id="unidades" class="locations section" aria-labelledby="locations-title" tabindex="-1">
+  <div class="container">
+    <header class="locations__head">
+      <p class="eyebrow" appReveal>Unidades</p>
+      <h2 id="locations-title" class="h2" appSplitText>Barra da Tijuca <em>e</em> Nova Iguaçu</h2>
+      <p class="lead" appReveal>Escolha a unidade mais conveniente para você.</p>
+    </header>
+
+    <div class="locations__tabs" role="tablist" aria-label="Unidades" appReveal>
+      @for (loc of locations; track loc.id; let i = $index) {
+        <button
+          #tab
+          type="button"
+          role="tab"
+          class="locations__tab"
+          [id]="'tab-' + loc.id"
+          [attr.aria-selected]="active() === loc.id"
+          [attr.aria-controls]="'panel-' + loc.id"
+          [attr.tabindex]="active() === loc.id ? 0 : -1"
+          (click)="select(loc.id)"
+          (keydown)="onKeydown($event, i)"
+        >
+          {{ loc.name }}
+        </button>
+      }
+    </div>
+
+    <div class="locations__panels" appReveal>
+      @for (loc of locations; track loc.id) {
+        <div
+          class="locations__panel"
+          role="tabpanel"
+          [id]="'panel-' + loc.id"
+          [attr.aria-labelledby]="'tab-' + loc.id"
+          [class.is-active]="active() === loc.id"
+          [hidden]="active() !== loc.id"
+          tabindex="0"
+        >
+          <div class="locations__info">
+            <h3 class="locations__name">{{ loc.name }}</h3>
+
+            <dl class="locations__data">
+              <div>
+                <dt>Endereço</dt>
+                <dd>{{ loc.address || 'Endereço em breve' }}</dd>
+              </div>
+              @if (loc.hours) {
+                <div>
+                  <dt>Atendimento</dt>
+                  <dd>{{ loc.hours }}</dd>
+                </div>
+              }
+              <div>
+                <dt>Profissional</dt>
+                <dd>Drª. Letícia Oliveira — Cirurgiã-Dentista — {{ cro }}</dd>
+              </div>
+            </dl>
+
+            <div class="locations__actions">
+              <app-whatsapp-button label="Agendar nesta unidade" [locationId]="loc.id" message="location" />
+              @if (loc.address) {
+                <a class="btn btn--outline" [href]="directions(loc)" target="_blank" rel="noopener">
+                  Como chegar<span class="sr-only"> à unidade {{ loc.name }} (abre em nova aba)</span>
+                </a>
+              }
+            </div>
+          </div>
+
+          <div class="locations__map">
+            @if (loc.address) {
+              @defer (on viewport) {
+                <iframe
+                  [src]="mapEmbed(loc)"
+                  [title]="'Mapa da unidade ' + loc.name"
+                  loading="lazy"
+                  referrerpolicy="no-referrer-when-downgrade"
+                ></iframe>
+              } @placeholder {
+                <div class="locations__map-placeholder" aria-hidden="true"></div>
+              }
+            } @else {
+              <div class="locations__map-placeholder" aria-hidden="true">
+                <svg viewBox="0 0 100 60" focusable="false">
+                  <path d="M8 6C25 30 75 30 92 6C75 24 25 24 8 6Z" />
+                  <path d="M16 22C30 44 70 44 84 22C70 36 30 36 16 22Z" />
+                  <path d="M24 38C36 58 64 58 76 38C64 46 36 46 24 38Z" />
+                </svg>
+                <span>{{ loc.name }}</span>
+              </div>
+            }
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>

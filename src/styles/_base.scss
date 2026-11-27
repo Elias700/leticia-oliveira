@@ -1,0 +1,348 @@
+@use 'mixins' as *;
+
+// ---------- reset ----------
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--header-h) + 8px);
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  font-weight: 400;
+  line-height: var(--lh-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+
+img,
+svg,
+video,
+iframe {
+  display: block;
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+figure,
+blockquote,
+dl,
+dd,
+ul,
+ol {
+  margin: 0;
+}
+
+ul[role='list'],
+ol[role='list'] {
+  list-style: none;
+  padding: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+::selection {
+  background: var(--c-nude);
+  color: var(--c-cacau);
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+[tabindex='-1']:focus:not(:focus-visible) {
+  outline: none;
+}
+
+// ---------- tipografia ----------
+.display,
+.h2,
+.h3 {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.display {
+  font-size: var(--fs-display);
+  line-height: var(--lh-tight);
+}
+
+.h2 {
+  font-size: var(--fs-h2);
+  line-height: var(--lh-heading);
+}
+
+.h3 {
+  font-size: var(--fs-h3);
+  line-height: 1.2;
+}
+
+.display em,
+.h2 em,
+.h3 em {
+  font-style: italic;
+  color: var(--accent);
+}
+
+.eyebrow {
+  @include eyebrow;
+  color: var(--c-ouro-texto);
+}
+
+.lead {
+  font-size: var(--fs-lead);
+  font-weight: 300;
+  line-height: 1.6;
+  color: var(--text-soft);
+  text-wrap: pretty;
+}
+
+.prose p + p {
+  margin-top: 1em;
+}
+
+.small {
+  font-size: var(--fs-small);
+}
+
+// ---------- layout ----------
+.container {
+  width: 100%;
+  max-width: calc(var(--container) + var(--gutter) * 2);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.container--narrow {
+  max-width: calc(var(--container-narrow) + var(--gutter) * 2);
+}
+
+.section {
+  position: relative;
+  padding-block: var(--section-y);
+  scroll-margin-top: var(--header-h);
+}
+
+.section:focus {
+  outline: none;
+}
+
+// Seções escuras (header troca de tema sobre elas)
+.theme-dark {
+  --bg: var(--c-cacau);
+  --text: var(--c-perola);
+  --text-soft: #e3d6cf; // 10.3:1 sobre cacau
+  --accent: var(--c-ouro-claro);
+  --line: rgb(250 248 245 / 18%);
+  --line-strong: rgb(250 248 245 / 34%);
+  --focus: var(--c-ouro-claro);
+  background: var(--bg);
+  color: var(--text);
+
+  .eyebrow {
+    color: var(--c-ouro-claro);
+  }
+}
+
+// ---------- botões ----------
+.btn {
+  --btn-bg: var(--c-cacau);
+  --btn-fg: var(--c-perola);
+  --btn-border: var(--c-cacau);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 12px 24px;
+  border: 1px solid var(--btn-border);
+  border-radius: var(--radius-pill);
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    transform var(--dur-s) var(--ease-out),
+    background-color var(--dur-s) var(--ease-out),
+    color var(--dur-s) var(--ease-out),
+    box-shadow var(--dur-s) var(--ease-out);
+
+  @include hover-device {
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-sharp);
+    }
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+.btn--outline {
+  --btn-bg: transparent;
+  --btn-fg: var(--text);
+  --btn-border: var(--line-strong);
+}
+
+.btn--light {
+  --btn-bg: var(--c-perola);
+  --btn-fg: var(--c-cacau);
+  --btn-border: var(--c-perola);
+}
+
+.btn--large {
+  min-height: 56px;
+  padding: 16px 32px;
+  font-size: 1rem;
+}
+
+.link-underline {
+  text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
+  padding-bottom: 2px;
+  transition: background-size var(--dur-m) var(--ease-out);
+
+  @include hover-device {
+    &:hover {
+      background-size: 0 1px;
+      background-position: 100% 100%;
+    }
+  }
+}
+
+// ---------- acessibilidade ----------
+.sr-only {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+.skip-link {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 1000;
+  padding: 12px 18px;
+  border-radius: var(--radius);
+  background: var(--c-cacau);
+  color: var(--c-perola);
+  font-weight: 500;
+  text-decoration: none;
+  transform: translateY(-160%);
+  transition: transform var(--dur-s) var(--ease-out);
+
+  &:focus-visible {
+    transform: translateY(0);
+  }
+}
+
+// ---------- estados iniciais das animações ----------
+// Só existem quando o JS marcou <html class="js-anim"> (index.html). Sem JS ou com
+// prefers-reduced-motion, tudo fica visível.
+.js-anim {
+  [data-anim='reveal'],
+  [data-anim='reveal-items'] > * {
+    opacity: 0;
+  }
+
+  [data-anim='split'] {
+    visibility: hidden;
+  }
+
+  [data-anim='mask'] {
+    clip-path: inset(100% 0 0 0);
+  }
+
+  [data-anim='layer'] img,
+  [data-anim='layer'] [data-layer],
+  [data-layer-label] {
+    opacity: 0;
+  }
+}
+
+// Camadas do appLayerReveal (cópias da mesma imagem, aria-hidden)
+.layer-clone {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+// ---------- Lenis ----------
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+@include reduced-motion {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

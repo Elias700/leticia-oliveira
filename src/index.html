@@ -1,11 +1,35 @@
 <!doctype html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
   <meta charset="utf-8">
-  <title>DraLeticiaOliveiras</title>
+  <title>Lentes em Resina na Barra e Nova Iguaçu | Drª. Letícia Oliveira</title>
   <base href="/">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FAF8F5">
+  <meta name="format-detection" content="telephone=no">
+
+  <link rel="icon" href="/favicon.ico?v=1" sizes="48x48">
+  <link rel="icon" href="/favicon.svg?v=1" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=1">
+  <link rel="manifest" href="/site.webmanifest?v=1">
+
+  <link rel="preload" href="/fonts/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/jost-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+
+  <!--
+    Estados iniciais das animações de scroll só com JS e sem prefers-reduced-motion.
+    Se o GSAP não carregar em 3s, o conteúdo é liberado (nunca fica escondido).
+  -->
+  <script>
+    (function () {
+      var d = document.documentElement;
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      d.classList.add('js-anim');
+      setTimeout(function () {
+        if (!d.classList.contains('anim-ready')) d.classList.remove('js-anim');
+      }, 3000);
+    })();
+  </script>
 </head>
 <body>
   <app-root></app-root>

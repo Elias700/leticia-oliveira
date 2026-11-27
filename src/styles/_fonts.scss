@@ -1,0 +1,70 @@
+// Fontes locais — licença SIL Open Font License 1.1 (public/fonts/OFL-*.txt)
+// Cormorant Garamond © The Cormorant Project Authors · Jost © The Jost Project Authors
+
+// Fontes de reserva com métricas ajustadas às fontes da marca (sem salto de layout/CLS na troca).
+// Valores calculados com opentype.js comparando larguras e alturas reais.
+@font-face {
+  font-family: 'Cormorant Fallback';
+  src: local('Times New Roman'), local('Times'), local('Liberation Serif');
+  size-adjust: 96.29%;
+  ascent-override: 95.96%;
+  descent-override: 29.81%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Jost Fallback';
+  src: local('Arial'), local('Helvetica'), local('Liberation Sans');
+  size-adjust: 94.87%;
+  ascent-override: 112.79%;
+  descent-override: 39.53%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('/fonts/cormorant-garamond-latin-500-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+  src: url('/fonts/cormorant-garamond-latin-500-italic.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('/fonts/cormorant-garamond-latin-600-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Jost';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url('/fonts/jost-latin-300-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Jost';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/jost-latin-400-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Jost';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('/fonts/jost-latin-500-normal.woff2') format('woff2');
+}

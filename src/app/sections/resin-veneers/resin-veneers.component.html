@@ -1,0 +1,48 @@
+<section id="lentes" class="veneers section" aria-labelledby="lentes-title" tabindex="-1">
+  <div class="container veneers__grid">
+    <div class="veneers__media" appImageMask>
+      <img
+        class="veneers__img"
+        appParallax="7"
+        ngSrc="/img/dra-leticia-retrato-preto.webp"
+        fill
+        sizes="(min-width: 992px) 38vw, 92vw"
+        alt="Retrato da Drª. Letícia Oliveira, de blazer escuro e braços cruzados."
+      />
+    </div>
+
+    <div class="veneers__content">
+      <p class="eyebrow" appReveal>O tratamento</p>
+      <h2 id="lentes-title" class="h2" appSplitText>Lentes em resina <em>estratificada</em></h2>
+      <p class="lead" appReveal>
+        São lâminas finas de resina, esculpidas à mão diretamente sobre os dentes. A resina é aplicada em camadas de
+        tons e translucidez diferentes, como a dentina e o esmalte de um dente natural, até chegar à forma e à cor
+        planejadas.
+      </p>
+
+      <div class="veneers__block" appReveal>
+        <h3 class="veneers__subtitle">Para quem podem ser indicadas</h3>
+        <ul class="veneers__list" role="list">
+          @for (item of indications; track item) {
+            <li>{{ item }}</li>
+          }
+        </ul>
+        <p class="veneers__note">A indicação é definida na avaliação.</p>
+      </div>
+
+      <ul class="veneers__diffs" role="list" appReveal revealItems>
+        @for (d of differentials; track d.title; let i = $index) {
+          <li class="veneers__diff">
+            <span class="veneers__num" aria-hidden="true">0{{ i + 1 }}</span>
+            <h3 class="veneers__diff-title">{{ d.title }}</h3>
+            <p>{{ d.text }}</p>
+          </li>
+        }
+      </ul>
+
+      <div appReveal>
+        <app-whatsapp-button label="Quero avaliar meu sorriso" message="veneers" cta="lentes" />
+      </div>
+    </div>
+  </div>
+</section>

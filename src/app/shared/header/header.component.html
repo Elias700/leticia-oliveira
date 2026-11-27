@@ -1,0 +1,103 @@
+<header
+  class="header"
+  [class.is-hidden]="hidden()"
+  [class.is-scrolled]="scrolled()"
+  [class.is-dark]="dark() && !menuOpen()"
+  [class.is-menu-open]="menuOpen()"
+>
+  <div class="header__inner">
+    <a class="header__logo" href="/" aria-label="Drª. Letícia Oliveira, início" (click)="toTop($event)">
+      <app-logo intro [class.logo--light]="dark() && !menuOpen()" />
+    </a>
+
+    <nav class="header__nav" aria-label="Principal">
+      <ul role="list">
+        @for (link of links; track link.id) {
+          <li>
+            <a class="nav-link" [href]="'#' + link.id" (click)="go($event, link.id)">
+              <span class="nav-link__clip"><span class="nav-link__text" [attr.data-text]="link.label">{{ link.label }}</span></span>
+            </a>
+          </li>
+        }
+      </ul>
+    </nav>
+
+    <div class="header__actions">
+      <app-whatsapp-button
+        class="header__cta"
+        label="Agendar avaliação"
+        cta="header"
+        size="small"
+        [variant]="dark() && !menuOpen() ? 'light' : 'solid'"
+      />
+      <a
+        class="header__wa-icon"
+        [href]="whatsappHref"
+        target="_blank"
+        rel="noopener"
+        aria-label="Agendar avaliação pelo WhatsApp (abre em nova aba)"
+        data-cta="whatsapp-header"
+      >
+        <app-icon-whatsapp [size]="22" />
+      </a>
+      <button
+        #burger
+        type="button"
+        class="header__burger"
+        [attr.aria-expanded]="menuOpen()"
+        aria-controls="menu-mobile"
+        (click)="toggleMenu()"
+        (keydown)="menuOpen() && onMenuKeydown($event)"
+      >
+        <span class="sr-only">{{ menuOpen() ? 'Fechar menu' : 'Abrir menu' }}</span>
+        <span class="header__burger-line" aria-hidden="true"></span>
+        <span class="header__burger-line" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div
+  #menu
+  id="menu-mobile"
+  class="menu"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Menu"
+  [class.is-open]="menuOpen()"
+  [attr.inert]="menuOpen() ? null : ''"
+  [attr.aria-hidden]="!menuOpen()"
+  (keydown)="onMenuKeydown($event)"
+>
+  <nav class="menu__nav" aria-label="Menu principal">
+    <ul role="list">
+      @for (link of links; track link.id; let i = $index) {
+        <li [style.--i]="i">
+          <a class="menu__link" [href]="'#' + link.id" (click)="go($event, link.id)">{{ link.label }}</a>
+        </li>
+      }
+    </ul>
+  </nav>
+
+  <div class="menu__footer" [style.--i]="links.length">
+    <app-whatsapp-button label="Agendar avaliação" cta="menu" size="large" />
+    <ul class="menu__units" role="list">
+      @for (loc of locations; track loc.id) {
+        <li>
+          <a
+            class="menu__unit"
+            [href]="locationHref(loc.id)"
+            target="_blank"
+            rel="noopener"
+            [attr.data-cta]="'whatsapp-' + loc.id"
+            [attr.aria-label]="'Unidade ' + loc.name + ': agendar pelo WhatsApp (abre em nova aba)'"
+          >
+            <span class="menu__unit-label">Unidade</span>
+            <span class="menu__unit-name">{{ loc.name }}</span>
+          </a>
+        </li>
+      }
+    </ul>
+    <p class="menu__cro">Drª. Letícia Oliveira · Cirurgiã-Dentista · {{ cro }}</p>
+  </div>
+</div>

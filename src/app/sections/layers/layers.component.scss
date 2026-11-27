@@ -1,0 +1,87 @@
+@use 'mixins' as *;
+
+:host {
+  display: block;
+}
+
+.layers {
+  position: relative;
+  padding-block: var(--section-y);
+  overflow: hidden;
+
+  @include up(lg) {
+    display: flex;
+    align-items: center;
+    min-height: 100vh;
+    min-height: 100svh;
+    padding-block: calc(var(--header-h) + 24px) 40px;
+  }
+}
+
+.layers__inner {
+  display: grid;
+  gap: clamp(2rem, 1.5rem + 3vw, 4rem);
+
+  @include up(lg) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr) minmax(0, 0.9fr);
+    align-items: center;
+  }
+}
+
+.layers__intro {
+  display: grid;
+  gap: 18px;
+  align-content: center;
+}
+
+.layers__art {
+  width: min(100%, 460px);
+  margin-inline: auto;
+
+  svg {
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+}
+
+.layers__ring {
+  fill: none;
+  stroke: rgb(250 248 245 / 14%);
+  stroke-width: 1;
+}
+
+.layers__steps {
+  display: grid;
+  gap: 22px;
+}
+
+.layers__step {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 16px;
+  row-gap: 4px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+
+  p {
+    grid-column: 2;
+    color: var(--text-soft);
+    font-size: 0.9375rem;
+  }
+}
+
+.layers__num {
+  grid-row: span 2;
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  color: var(--c-ouro-claro);
+  padding-top: 6px;
+}
+
+.layers__step-title {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: 500;
+  line-height: 1.2;
+}
