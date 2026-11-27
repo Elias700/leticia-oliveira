@@ -30,7 +30,7 @@ export const SITE = {
     description:
       // 156 caracteres (limite do AGENTS: 140–160)
       'Lentes em resina estratificada, restauração estética e preenchimento labial com a Drª. Letícia Oliveira (CRO-RJ 48900), na Barra da Tijuca e em Nova Iguaçu.',
-    themeColor: '#FAF8F5',
+    themeColor: '#3E0B26',
     ogImage: '/og-image.jpg',
     ogImageAlt: 'Drª. Letícia Oliveira, cirurgiã-dentista, ao lado da logo e do slogan “Excelência e naturalidade em lentes de resina.”',
   },

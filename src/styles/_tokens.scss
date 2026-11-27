@@ -1,81 +1,102 @@
-// Design tokens — Drª. Letícia Oliveira
-// Paleta aprovada junto com a logo (docs/logo/guia-da-marca.md).
-// Contrastes verificados (WCAG AA): cacau/pérola 13.6:1 · vinho/pérola 9.0:1 · taupe/pérola 6.3:1
-// · dourado-texto/pérola 5.3:1 · pérola/cacau 13.6:1 · dourado/cacau 4.8:1.
-// O dourado fosco (#B0905E) em fundo claro é SÓ decorativo (2.8:1).
+// Design tokens — paleta "Berry Couture" (redesign premium, aprovada).
+// Contrastes medidos (WCAG): pérola/bordô 15.5:1 · tinta/pérola 18:1 · rosa/bordô 4.4:1 (só títulos
+// grandes) · rosa-claro/bordô 5.9:1 · rosa-profundo/pérola 5.3:1 · tinta/rosa (botões) 5.1:1 ·
+// bordô/blush 12.4:1 · secundário-escuro/bordô 10.7:1 · secundário-claro/pérola 7.8:1.
+// O rosa vivo (#D9577E) aparece pouco e com intenção: itálicos, CTAs, números e linhas finas.
 
 :root {
-  // Cores da marca
-  --c-perola: #faf8f5;
-  --c-marfim: #f1ece4;
-  --c-nude: #e9d7cc;
-  --c-rose: #8e6a63;
-  --c-vinho: #5f3c3d;
-  --c-cacau: #3a2423;
-  --c-cacau-2: #2e1c1b;
-  --c-taupe: #6e5752;
-  --c-ouro: #b0905e;
-  --c-ouro-texto: #80633a;
-  --c-ouro-claro: #d6ba8a;
-  --c-rose-claro: #c9ada3;
+  // Marca
+  --c-berry: #3e0b26;
+  --c-berry-deep: #2a0719;
+  --c-berry-soft: #5a1638;
+  --c-perola: #fbf8f6;
+  --c-blush: #f5d9df;
+  --c-blush-soft: #fbeef1;
+  --c-rosa: #d9577e;
+  --c-rosa-profundo: #b8365f; // texto pequeno em destaque sobre pérola
+  --c-rosa-claro: #e57a9b; // texto pequeno em destaque sobre bordô
+  --c-ink: #111012;
+  --c-muted-light: #5c4a52;
+  --c-muted-dark: #e9c9d3;
 
-  // Papéis
+  // Papéis (tema claro por padrão)
   --bg: var(--c-perola);
-  --bg-alt: var(--c-marfim);
-  --text: var(--c-cacau);
-  --text-soft: var(--c-taupe);
-  --accent: var(--c-vinho);
-  --line: rgb(58 36 35 / 14%);
-  --line-strong: rgb(58 36 35 / 28%);
-  --focus: var(--c-vinho);
+  --text: var(--c-ink);
+  --text-soft: var(--c-muted-light);
+  --accent: var(--c-rosa); // títulos grandes, números, linhas
+  --accent-text: var(--c-rosa-profundo); // texto pequeno em destaque
+  --line: rgb(62 11 38 / 14%);
+  --line-strong: rgb(62 11 38 / 30%);
+  --focus: var(--c-rosa-profundo);
 
   // Tipografia
   --font-serif: 'Cormorant Garamond', 'Cormorant Fallback', Georgia, serif;
   --font-sans: 'Jost', 'Jost Fallback', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 
   --fs-body: clamp(1rem, 0.97rem + 0.15vw, 1.0625rem);
-  --fs-lead: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+  --fs-lead: clamp(1.0625rem, 1rem + 0.4vw, 1.3125rem);
   --fs-small: 0.875rem;
-  --fs-eyebrow: 0.75rem;
-  --fs-display: clamp(2.25rem, 1.45rem + 4.2vw, 5.5rem);
-  --fs-h2: clamp(2.125rem, 1.55rem + 2.6vw, 3.75rem);
-  --fs-h3: clamp(1.4rem, 1.22rem + 0.8vw, 1.9rem);
-  --lh-tight: 1.04;
-  --lh-heading: 1.12;
+  --fs-hero: clamp(3rem, 1.4rem + 7.2vw, 7.5rem);
+  --fs-display: clamp(2.75rem, 1.4rem + 6vw, 6.5rem);
+  --fs-h2: clamp(2.5rem, 1.5rem + 4.4vw, 5.25rem);
+  --fs-h3: clamp(1.6rem, 1.3rem + 1.2vw, 2.4rem);
+  --lh-tight: 0.94;
+  --lh-heading: 1;
   --lh-body: 1.65;
-  --tracking-eyebrow: 0.24em;
 
-  // Espaços e layout
-  --gutter: clamp(1rem, 0.4rem + 2.6vw, 3rem);
-  --container: 1320px;
-  --container-narrow: 860px;
-  --section-y: clamp(4.5rem, 3rem + 6.5vw, 9.5rem);
-  --space-2xs: 0.25rem;
-  --space-xs: 0.5rem;
-  --space-s: 0.75rem;
-  --space-m: 1rem;
-  --space-l: 1.5rem;
-  --space-xl: 2.5rem;
-  --space-2xl: clamp(3rem, 2.4rem + 2.5vw, 4.5rem);
+  // Espaço e layout
+  --gutter: clamp(1rem, 0.4rem + 2.8vw, 3.5rem);
+  --container: 1360px;
+  --container-narrow: 900px;
+  --section-y: clamp(5rem, 3rem + 8vw, 11rem);
   --header-h: 64px;
 
   // Forma
   --radius: 4px;
-  --radius-l: 8px;
+  --radius-l: 10px;
   --radius-pill: 999px;
-  --shadow-sharp: 0 1px 2px rgb(46 28 27 / 22%), 0 4px 12px rgb(46 28 27 / 14%);
-  --shadow-lift: 0 2px 4px rgb(46 28 27 / 22%), 0 8px 18px rgb(46 28 27 / 16%);
+  --shadow-sharp: 0 1px 2px rgb(42 7 25 / 24%), 0 6px 14px rgb(42 7 25 / 16%);
+  --shadow-lift: 0 2px 4px rgb(42 7 25 / 18%), 0 18px 36px rgb(42 7 25 / 16%);
 
-  // Movimento (port do clone, ritmo do AGENTS §4)
-  --ease-out: cubic-bezier(0.25, 1, 0.5, 1);
-  --ease-in-out: cubic-bezier(0.75, 0, 0.25, 1);
+  // Movimento — expressivo, mas rápido
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); // ≈ expo.out
+  --ease-out-soft: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-in-out: cubic-bezier(0.76, 0, 0.24, 1);
   --ease-in: cubic-bezier(0.5, 0, 0.75, 0);
-  --ease-dive: cubic-bezier(0.6, 0, 0, 1);
   --dur-s: 0.3s;
-  --dur-m: 0.5s;
-  --dur-l: 0.65s;
+  --dur-m: 0.55s;
+  --dur-l: 0.85s;
 
   @media (min-width: 992px) {
-    --header-h: 80px;
+    --header-h: 84px;
   }
+}
+
+// Temas de seção. A cor de fundo vem daqui; com JS, a transição entre seções é feita pelo
+// fundo da página (PageBackgroundComponent) e as seções ficam transparentes.
+.theme-dark {
+  --bg: var(--c-berry);
+  --text: var(--c-perola);
+  --text-soft: var(--c-muted-dark);
+  --accent: var(--c-rosa);
+  --accent-text: var(--c-rosa-claro);
+  --line: rgb(251 248 246 / 16%);
+  --line-strong: rgb(251 248 246 / 34%);
+  --focus: var(--c-rosa-claro);
+  background-color: var(--bg);
+  color: var(--text);
+}
+
+.theme-light {
+  --bg: var(--c-perola);
+  background-color: var(--bg);
+  color: var(--text);
+}
+
+.theme-blush {
+  --bg: var(--c-blush);
+  --accent-text: var(--c-berry);
+  --focus: var(--c-berry);
+  background-color: var(--bg);
+  color: var(--text);
 }

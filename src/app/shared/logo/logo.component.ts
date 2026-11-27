@@ -25,21 +25,21 @@ import { LOGO_HORIZONTAL, LOGO_SYMBOL } from './logo-paths';
   `,
   styles: `
     :host {
-      --logo-l1: var(--c-ouro);
-      --logo-l2: var(--c-rose);
-      --logo-l3: var(--c-cacau);
-      --logo-text: var(--c-cacau);
-      --logo-tag: var(--c-vinho);
+      --logo-l1: var(--c-rosa);
+      --logo-l2: #9e2f5e;
+      --logo-l3: var(--c-berry);
+      --logo-text: var(--c-berry);
+      --logo-tag: var(--c-rosa-profundo);
       display: inline-block;
       line-height: 0;
     }
     :host-context(.theme-dark),
     :host(.logo--light) {
-      --logo-l1: var(--c-ouro-claro);
-      --logo-l2: var(--c-rose-claro);
+      --logo-l1: var(--c-rosa);
+      --logo-l2: var(--c-blush);
       --logo-l3: var(--c-perola);
       --logo-text: var(--c-perola);
-      --logo-tag: var(--c-marfim);
+      --logo-tag: var(--c-blush);
     }
     svg {
       height: 100%;
